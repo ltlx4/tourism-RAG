@@ -39,7 +39,13 @@ def main() -> None:
 
     llm = build_llm(settings)
     retriever = HybridRetriever(
-        store, embeddings, llm, settings.candidate_k, settings.top_k, settings.enable_rerank
+        store,
+        embeddings,
+        llm,
+        settings.candidate_k,
+        settings.top_k,
+        settings.enable_rerank,
+        settings.retrieval_mode,
     )
     response = RAGService(settings, retriever, llm).answer(args.question)
     print(response["answer"])

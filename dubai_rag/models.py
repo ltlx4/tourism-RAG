@@ -34,4 +34,6 @@ class SearchResult:
     score: float
     lexical_rank: int | None = None
     semantic_rank: int | None = None
+    lexical_score: float | None = None
+    semantic_score: float | None = None
     rerank_score: float | None = None

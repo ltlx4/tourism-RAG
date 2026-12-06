@@ -8,8 +8,19 @@ from .models import SearchResult
 from .providers import EmbeddingProvider, LLMProvider, ProviderError
 from .store import ChunkStore
 
+RETRIEVAL_MODES = ("hybrid", "lexical", "semantic", "rrf")
+
 
 class HybridRetriever:
+    """Retrieves chunks with FTS5, vectors, or source-aware fusion of both.
+
+    ``mode`` selects the candidate generator: ``hybrid`` (default) fuses lexical and
+    semantic rankings with source-aware score bonuses; ``rrf`` is the same fusion without
+    those bonuses (plain reciprocal rank fusion); ``lexical`` and ``semantic`` use one
+    ranking alone. The non-default modes exist mainly as evaluation baselines. Reranking
+    and source diversification apply to every mode.
+    """
+
     _TITLE_STOPWORDS: ClassVar[set[str]] = {
         "and",
         "the",
@@ -29,15 +40,40 @@ class HybridRetriever:
         candidate_k: int = 18,
         top_k: int = 6,
         enable_rerank: bool = True,
+        mode: str = "hybrid",
     ):
+        if mode not in RETRIEVAL_MODES:
+            raise ValueError(f"Unknown retrieval mode {mode!r}; expected one of {RETRIEVAL_MODES}")
         self.store = store
         self.embeddings = embeddings
         self.llm = llm
         self.candidate_k = candidate_k
         self.top_k = top_k
         self.enable_rerank = enable_rerank
+        self.mode = mode
 
     def search(self, query: str) -> list[SearchResult]:
+        if self.mode == "lexical":
+            candidates = self._single(self.store.lexical_search(query, self.candidate_k), "lexical")
+        elif self.mode == "semantic":
+            vector = self.embeddings.embed([query])[0]
+            candidates = self._single(
+                self.store.semantic_search(vector, self.candidate_k), "semantic"
+            )
+        else:
+            candidates = self._fuse(query)
+        if self.enable_rerank and self.llm and candidates:
+            candidates = self._rerank(query, candidates)
+        return self._diversify(candidates)[: self.top_k]
+
+    @staticmethod
+    def _single(results: list[SearchResult], kind: str) -> list[SearchResult]:
+        for rank, result in enumerate(results, 1):
+            setattr(result, f"{kind}_rank", rank)
+            setattr(result, f"{kind}_score", result.score)
+        return results
+
+    def _fuse(self, query: str) -> list[SearchResult]:
         lexical = self.store.lexical_search(query, self.candidate_k)
         vector = self.embeddings.embed([query])[0]
         semantic = self.store.semantic_search(vector, self.candidate_k)
@@ -54,6 +90,7 @@ class HybridRetriever:
             )
             item.score += 1 / (60 + rank)
             item.lexical_rank = rank
+            item.lexical_score = result.score
             lexical_bonus[result.chunk.source_id] = max(
                 lexical_bonus.get(result.chunk.source_id, 0),
                 0.01 * result.score / lexical_max,
@@ -64,15 +101,20 @@ class HybridRetriever:
             )
             item.score += 1 / (60 + rank)
             item.semantic_rank = rank
+            item.semantic_score = result.score
             semantic_bonus[result.chunk.source_id] = max(
                 semantic_bonus.get(result.chunk.source_id, 0),
                 max(0, 0.005 * result.score / semantic_max),
             )
 
+        if self.mode == "rrf":
+            return sorted(fused.values(), key=lambda item: item.score, reverse=True)[
+                : self.candidate_k
+            ]
         for result in fused.values():
-            result.score += lexical_bonus.get(
+            result.score += lexical_bonus.get(result.chunk.source_id, 0) + semantic_bonus.get(
                 result.chunk.source_id, 0
-            ) + semantic_bonus.get(result.chunk.source_id, 0)
+            )
             title_terms = {
                 term
                 for term in re.findall(r"[\w']+", result.chunk.title.lower())
@@ -81,12 +123,7 @@ class HybridRetriever:
             if title_terms & query_terms:
                 result.score += 0.006
 
-        candidates = sorted(fused.values(), key=lambda item: item.score, reverse=True)[
-            : self.candidate_k
-        ]
-        if self.enable_rerank and self.llm and candidates:
-            candidates = self._rerank(query, candidates)
-        return self._diversify(candidates)[: self.top_k]
+        return sorted(fused.values(), key=lambda item: item.score, reverse=True)[: self.candidate_k]
 
     @staticmethod
     def _diversify(candidates: list[SearchResult]) -> list[SearchResult]:

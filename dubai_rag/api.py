@@ -50,6 +50,7 @@ def get_components() -> tuple[Settings, ChunkStore, RAGService]:
         settings.candidate_k,
         settings.top_k,
         settings.enable_rerank,
+        settings.retrieval_mode,
     )
     return settings, store, RAGService(settings, retriever, llm)
 

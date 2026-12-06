@@ -36,6 +36,8 @@ class Settings:
     candidate_k: int
     enable_rerank: bool
     enable_query_rewrite: bool
+    retrieval_mode: str
+    abstain_threshold: float
     temperature: float
     max_tokens: int
     max_history: int
@@ -60,6 +62,10 @@ class Settings:
             candidate_k=int(os.getenv("RAG_CANDIDATE_K", "18")),
             enable_rerank=_bool("RAG_ENABLE_RERANK", False),
             enable_query_rewrite=_bool("RAG_ENABLE_QUERY_REWRITE", False),
+            retrieval_mode=os.getenv("RAG_RETRIEVAL_MODE", "hybrid"),
+            # Minimum best semantic similarity required to attempt an answer; 0 disables.
+            # The scale depends on the embedding model, so calibrate it per model.
+            abstain_threshold=float(os.getenv("RAG_ABSTAIN_THRESHOLD", "0")),
             temperature=float(os.getenv("RAG_TEMPERATURE", "0.2")),
             max_tokens=int(os.getenv("RAG_MAX_TOKENS", "450")),
             max_history=int(os.getenv("RAG_MAX_HISTORY", "6")),
