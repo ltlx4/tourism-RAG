@@ -1,0 +1,110 @@
+{"id": "a001", "type": "paraphrase", "query": "My mother can't manage stairs. What should we check with hotels and attractions before we reserve?", "expected_sources": ["accessible"]}
+{"id": "a002", "type": "indirect", "query": "Do the train stations have elevators?", "expected_sources": ["accessible"]}
+{"id": "a003", "type": "paraphrase", "query": "Is it hard to get a cab that can take a wheelchair?", "expected_sources": ["accessible"]}
+{"id": "a004", "type": "indirect", "query": "I'm deaf. Is there any advice about telling tour operators what I need?", "expected_sources": ["accessible"]}
+{"id": "a005", "type": "direct", "query": "Which details should a wheelchair user confirm directly with each venue before booking?", "expected_sources": ["accessible"]}
+{"id": "a006", "type": "paraphrase", "query": "A hotel says it is 'wheelchair friendly'. Is that enough, or should I ask for more?", "expected_sources": ["accessible"]}
+{"id": "a007", "type": "paraphrase", "query": "Where can I go jogging by the sea and try active water sports?", "expected_sources": ["beaches"]}
+{"id": "a008", "type": "paraphrase", "query": "Are there rules I should follow when swimming in the sea?", "expected_sources": ["beaches"]}
+{"id": "a009", "type": "paraphrase", "query": "I want a calm, pampered day by the sea with service. What kind of place should I look for?", "expected_sources": ["beaches"]}
+{"id": "a010", "type": "indirect", "query": "Is it sensible to squeeze the beach and the historic souks into one short morning?", "expected_sources": ["beaches"]}
+{"id": "a011", "type": "direct", "query": "What kinds of beaches does Dubai have: public beaches, beach parks or private beach clubs?", "expected_sources": ["beaches"]}
+{"id": "a012", "type": "direct", "query": "Does Madinat Jumeirah pair well with a day on the coast?", "expected_sources": ["beaches"]}
+{"id": "a013", "type": "paraphrase", "query": "I'm expecting a baby. Can I go on the dune drives?", "expected_sources": ["desert"]}
+{"id": "a014", "type": "paraphrase", "query": "I get carsick easily. Is the off-road part of a sand trip going to be a problem?", "expected_sources": ["desert"]}
+{"id": "a015", "type": "direct", "query": "What formats do desert experiences come in?", "expected_sources": ["desert"]}
+{"id": "a016", "type": "paraphrase", "query": "Can I sleep out among the dunes overnight?", "expected_sources": ["desert"]}
+{"id": "a017", "type": "multi_detail", "query": "Before booking a desert trip, what should I verify about inclusions, pickup, cancellation and weather?", "expected_sources": ["desert"]}
+{"id": "a018", "type": "paraphrase", "query": "Do I need a jacket for the desert after dark?", "expected_sources": ["desert"]}
+{"id": "a019", "type": "paraphrase", "query": "Should I pick a dawn or a late-afternoon outing into the dunes?", "expected_sources": ["desert"]}
+{"id": "a020", "type": "indirect", "query": "Is there a way to see wildlife and conservation work outside the city?", "expected_sources": ["desert"]}
+{"id": "a021", "type": "paraphrase", "query": "When is the best time of day to go up the world's tallest tower for clear views?", "expected_sources": ["downtown"]}
+{"id": "a022", "type": "indirect", "query": "Is the train stop right next to the big mall entrance, or is there a long walk?", "expected_sources": ["downtown"]}
+{"id": "a023", "type": "direct", "query": "Do I need to reserve Burj Khalifa observation tickets ahead?", "expected_sources": ["downtown"]}
+{"id": "a024", "type": "multi_detail", "query": "How should I order a Downtown day between indoor attractions, the mall and the observation deck?", "expected_sources": ["downtown"]}
+{"id": "a025", "type": "paraphrase", "query": "How much time should I set aside for Dubai Mall?", "expected_sources": ["downtown", "shopping"]}
+{"id": "a026", "type": "paraphrase", "query": "Which neighbourhood suits a first-timer who wants skyline views and lots of indoor things in one place?", "expected_sources": ["downtown"]}
+{"id": "a027", "type": "paraphrase", "query": "Can I get a beer in Dubai, and where?", "expected_sources": ["evenings"]}
+{"id": "a028", "type": "paraphrase", "query": "How should I get back to my hotel after a night out drinking?", "expected_sources": ["evenings", "solo-travel"]}
+{"id": "a029", "type": "paraphrase", "query": "Is there a minimum age or ID check to get into bars?", "expected_sources": ["evenings"]}
+{"id": "a030", "type": "paraphrase", "query": "I want something low-key after dinner, not clubbing. Any ideas?", "expected_sources": ["evenings"]}
+{"id": "a031", "type": "direct", "query": "Which areas have clusters of evening options?", "expected_sources": ["evenings"]}
+{"id": "a032", "type": "paraphrase", "query": "Do clubs have rules about what you can wear?", "expected_sources": ["evenings"]}
+{"id": "a033", "type": "paraphrase", "query": "We have a toddler and a six-year-old. How should we pace our days?", "expected_sources": ["families"]}
+{"id": "a034", "type": "paraphrase", "query": "Are there height limits on rides for kids?", "expected_sources": ["families"]}
+{"id": "a035", "type": "paraphrase", "query": "My kids love boats. Is the old part of town worth it for them?", "expected_sources": ["families"]}
+{"id": "a036", "type": "direct", "query": "What does a two-day family introduction to Dubai look like?", "expected_sources": ["families"]}
+{"id": "a037", "type": "paraphrase", "query": "With little ones in the summer heat, when should we be outdoors?", "expected_sources": ["families"]}
+{"id": "a038", "type": "paraphrase", "query": "Since so much is indoors, can we pack loads of attractions into each day with the children?", "expected_sources": ["families"]}
+{"id": "a039", "type": "paraphrase", "query": "What is the traditional spiced rice dish I should order?", "expected_sources": ["food"]}
+{"id": "a040", "type": "paraphrase", "query": "What are those little sweet fried dough balls called?", "expected_sources": ["food"]}
+{"id": "a041", "type": "paraphrase", "query": "Is there a local dish made from wheat and meat?", "expected_sources": ["food"]}
+{"id": "a042", "type": "paraphrase", "query": "Can tourists eat out during the fasting month?", "expected_sources": ["food"]}
+{"id": "a043", "type": "paraphrase", "query": "I have a severe nut allergy. Can I trust menu labels?", "expected_sources": ["food"]}
+{"id": "a044", "type": "multi_detail", "query": "Which cuisines besides Emirati can I find, and where is good for a casual food walk?", "expected_sources": ["food"]}
+{"id": "a045", "type": "paraphrase", "query": "What is traditionally served alongside Arabic coffee?", "expected_sources": ["food"]}
+{"id": "a046", "type": "paraphrase", "query": "Can I take the subway out to the mountains?", "expected_sources": ["hatta"]}
+{"id": "a047", "type": "direct", "query": "What activities are there at Hatta Dam?", "expected_sources": ["hatta"]}
+{"id": "a048", "type": "paraphrase", "query": "Is there somewhere for mountain biking within the emirate?", "expected_sources": ["hatta"]}
+{"id": "a049", "type": "paraphrase", "query": "Can I fit the mountain enclave into a couple of free hours between city sights?", "expected_sources": ["hatta", "itineraries"]}
+{"id": "a050", "type": "paraphrase", "query": "What should I pack for a hike in the hills?", "expected_sources": ["hatta"]}
+{"id": "a051", "type": "paraphrase", "query": "Is there a reservoir where I can paddle a kayak?", "expected_sources": ["hatta"]}
+{"id": "a052", "type": "paraphrase", "query": "It's my first visit and I have three days. How should I split them up?", "expected_sources": ["itineraries"]}
+{"id": "a053", "type": "paraphrase", "query": "Can a sand-dune outing take the place of a whole sightseeing day?", "expected_sources": ["itineraries", "desert"]}
+{"id": "a054", "type": "paraphrase", "query": "Is it fine to book a timed attraction across town straight after another one?", "expected_sources": ["itineraries", "transport", "practical"]}
+{"id": "a055", "type": "paraphrase", "query": "Should I pre-book everything or keep the schedule loose?", "expected_sources": ["itineraries"]}
+{"id": "a056", "type": "multi_detail", "query": "For a day in Old Dubai, which stops should I include?", "expected_sources": ["old-dubai", "itineraries"]}
+{"id": "a057", "type": "paraphrase", "query": "What should the seaside day of a short trip include?", "expected_sources": ["itineraries", "palm", "beaches"]}
+{"id": "a058", "type": "paraphrase", "query": "Where's a good waterfront promenade among skyscrapers for an evening stroll?", "expected_sources": ["marina", "evenings"]}
+{"id": "a059", "type": "paraphrase", "query": "Is the Marina natural or man-made?", "expected_sources": ["marina"]}
+{"id": "a060", "type": "indirect", "query": "Does the streetcar link up with the Metro around the Marina?", "expected_sources": ["marina"]}
+{"id": "a061", "type": "paraphrase", "query": "Walking between tram stops at the Marina: is it as close as the map suggests?", "expected_sources": ["marina", "transport"]}
+{"id": "a062", "type": "paraphrase", "query": "Where can I catch a boat cruise among the yachts?", "expected_sources": ["marina"]}
+{"id": "a063", "type": "multi_detail", "query": "What's a sensible half-day plan around the Marina?", "expected_sources": ["marina"]}
+{"id": "a064", "type": "direct", "query": "What is JBR?", "expected_sources": ["marina", "beaches"]}
+{"id": "a065", "type": "paraphrase", "query": "Which side of the creek is Deira on?", "expected_sources": ["old-dubai"]}
+{"id": "a066", "type": "paraphrase", "query": "Where can I see old houses with traditional cooling towers?", "expected_sources": ["old-dubai"]}
+{"id": "a067", "type": "paraphrase", "query": "Where can I buy fabric?", "expected_sources": ["old-dubai", "shopping"]}
+{"id": "a068", "type": "paraphrase", "query": "How do I get across the water between the two historic neighbourhoods?", "expected_sources": ["old-dubai", "transport"]}
+{"id": "a069", "type": "multi_detail", "query": "Suggest an order for visiting Al Fahidi, lunch, the boat crossing and the markets.", "expected_sources": ["old-dubai"]}
+{"id": "a070", "type": "paraphrase", "query": "What did the city originally grow up around?", "expected_sources": ["old-dubai"]}
+{"id": "a071", "type": "paraphrase", "query": "Are there art galleries in the heritage quarter?", "expected_sources": ["old-dubai"]}
+{"id": "a072", "type": "paraphrase", "query": "What should I wear to the historic district?", "expected_sources": ["old-dubai", "practical"]}
+{"id": "a073", "type": "paraphrase", "query": "Can I walk around the whole palm-shaped island in an afternoon?", "expected_sources": ["palm"]}
+{"id": "a074", "type": "paraphrase", "query": "Is there a train that runs along the artificial island?", "expected_sources": ["palm"]}
+{"id": "a075", "type": "paraphrase", "query": "Can I use the beach at the island resorts without staying there?", "expected_sources": ["palm"]}
+{"id": "a076", "type": "indirect", "query": "Does my nol card work on the Palm's elevated train?", "expected_sources": ["palm"]}
+{"id": "a077", "type": "paraphrase", "query": "What's the easiest way to reach a particular hotel out on the fronds?", "expected_sources": ["palm"]}
+{"id": "a078", "type": "direct", "query": "What does Palm Jumeirah contain?", "expected_sources": ["palm"]}
+{"id": "a079", "type": "paraphrase", "query": "What kind of socket adapter do I need?", "expected_sources": ["practical"]}
+{"id": "a080", "type": "paraphrase", "query": "What money do they use, and should I carry cash?", "expected_sources": ["practical"]}
+{"id": "a081", "type": "paraphrase", "query": "Do I need a visa as a British passport holder?", "expected_sources": ["practical"]}
+{"id": "a082", "type": "paraphrase", "query": "Indoor places are freezing with the AC. What should I pack?", "expected_sources": ["practical"]}
+{"id": "a083", "type": "paraphrase", "query": "Can I bring my prescription medicine into the country?", "expected_sources": ["practical"]}
+{"id": "a084", "type": "paraphrase", "query": "How hot does it get, and how should that change my walking plans?", "expected_sources": ["practical", "transport"]}
+{"id": "a085", "type": "paraphrase", "query": "Is paying by card widely accepted?", "expected_sources": ["practical"]}
+{"id": "a086", "type": "paraphrase", "query": "What should I wear when visiting a mosque?", "expected_sources": ["practical"]}
+{"id": "a087", "type": "indirect", "query": "Can I get sales tax back as a tourist?", "expected_sources": ["shopping"]}
+{"id": "a088", "type": "paraphrase", "query": "Should I haggle in the markets?", "expected_sources": ["shopping"]}
+{"id": "a089", "type": "paraphrase", "query": "Which big shopping centres are good on a scorching afternoon?", "expected_sources": ["shopping", "downtown"]}
+{"id": "a090", "type": "paraphrase", "query": "Should I keep receipts for expensive purchases?", "expected_sources": ["shopping"]}
+{"id": "a091", "type": "direct", "query": "Is Mall of the Emirates more than just shops?", "expected_sources": ["shopping"]}
+{"id": "a092", "type": "paraphrase", "query": "Where can I buy jewellery and spices?", "expected_sources": ["old-dubai", "shopping"]}
+{"id": "a093", "type": "indirect", "query": "Could bringing my purchases home cause problems at my own country's border?", "expected_sources": ["shopping", "practical"]}
+{"id": "a094", "type": "indirect", "query": "Are there women-only carriages on public transport?", "expected_sources": ["solo-travel"]}
+{"id": "a095", "type": "paraphrase", "query": "Travelling alone, how can I meet people on tours?", "expected_sources": ["solo-travel"]}
+{"id": "a096", "type": "indirect", "query": "I'm heading into the desert on my own. What safety step should I take with my plans?", "expected_sources": ["solo-travel"]}
+{"id": "a097", "type": "paraphrase", "query": "How should a single traveller structure each half-day to avoid wasted transfers?", "expected_sources": ["solo-travel"]}
+{"id": "a098", "type": "paraphrase", "query": "Can I explore without a companion? Is getting around easy enough?", "expected_sources": ["solo-travel"]}
+{"id": "a099", "type": "paraphrase", "query": "What card do I need to ride the buses and trains?", "expected_sources": ["transport"]}
+{"id": "a100", "type": "paraphrase", "query": "Where do I find official fares and timetables?", "expected_sources": ["transport"]}
+{"id": "a101", "type": "paraphrase", "query": "Is there public transport on the water?", "expected_sources": ["transport", "old-dubai"]}
+{"id": "a102", "type": "paraphrase", "query": "Which option is best for a group of four or for places far from a station?", "expected_sources": ["transport"]}
+{"id": "a103", "type": "direct", "query": "What are the main ways to get around Dubai?", "expected_sources": ["transport"]}
+{"id": "a104", "type": "paraphrase", "query": "What's the simplest way to travel along the city's main spine?", "expected_sources": ["transport"]}
+{"id": "a105", "type": "multi_source", "query": "I use a wheelchair and want to try a desert safari. What should I check?", "expected_sources": ["accessible", "desert"], "requires_all": true}
+{"id": "a106", "type": "multi_source", "query": "Travelling alone, I want a night out. Is alcohol available, and how do I get home safely?", "expected_sources": ["evenings", "solo-travel"], "requires_all": true}
+{"id": "a107", "type": "multi_source", "query": "Which Emirati dishes should we try, and how can the kids enjoy Old Dubai?", "expected_sources": ["food", "families"], "requires_all": true}
+{"id": "a108", "type": "multi_source", "query": "How do I ride the Palm monorail, and what is there to do in the Marina afterwards?", "expected_sources": ["palm", "marina"], "requires_all": true}
+{"id": "a109", "type": "multi_source", "query": "In summer heat, how should I dress, and which malls are good for the middle of the day?", "expected_sources": ["practical", "shopping"], "requires_all": true}
+{"id": "a110", "type": "multi_source", "query": "Which plug type does Dubai use, and what card do I need for the Metro?", "expected_sources": ["practical", "transport"], "requires_all": true}

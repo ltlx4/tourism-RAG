@@ -1,0 +1,18 @@
+{"id": "u001", "type": "near_miss", "query": "How much does a ticket to the Burj Khalifa observation deck cost?"}
+{"id": "u002", "type": "near_miss", "query": "What time does the Dubai Metro stop running on Fridays?"}
+{"id": "u003", "type": "near_miss", "query": "How tall is Burj Khalifa in metres?"}
+{"id": "u004", "type": "near_miss", "query": "How many dirhams does an abra crossing cost?"}
+{"id": "u005", "type": "near_miss", "query": "What is the phone number for booking kayaks at Hatta Dam?"}
+{"id": "u006", "type": "near_miss", "query": "Which desert safari company is the cheapest?"}
+{"id": "u007", "type": "dubai_uncovered", "query": "How do I get tickets for the Dubai World Cup horse race?"}
+{"id": "u008", "type": "dubai_uncovered", "query": "Where can I go indoor skiing in Dubai?"}
+{"id": "u009", "type": "dubai_uncovered", "query": "What are the best golf courses in Dubai?"}
+{"id": "u010", "type": "dubai_uncovered", "query": "Where can I go scuba diving near Dubai?"}
+{"id": "u011", "type": "dubai_uncovered", "query": "What is the history of the Dubai Frame?"}
+{"id": "u012", "type": "dubai_uncovered", "query": "How do I rent a car in Dubai, and what are the speed limits?"}
+{"id": "u013", "type": "dubai_uncovered", "query": "Which hospitals in Dubai accept international travel insurance?"}
+{"id": "u014", "type": "dubai_uncovered", "query": "What exhibitions are inside the Museum of the Future?"}
+{"id": "u015", "type": "off_domain", "query": "When is the best time to see cherry blossoms in Kyoto?"}
+{"id": "u016", "type": "off_domain", "query": "How do I get from Heathrow Airport to central London?"}
+{"id": "u017", "type": "off_domain", "query": "Write a Python function that reverses a list."}
+{"id": "u018", "type": "off_domain", "query": "Who won the 2022 FIFA World Cup?"}
