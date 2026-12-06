@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from typing import ClassVar
 
 from .models import SearchResult
 from .providers import EmbeddingProvider, LLMProvider, ProviderError
@@ -9,7 +10,7 @@ from .store import ChunkStore
 
 
 class HybridRetriever:
-    _TITLE_STOPWORDS = {
+    _TITLE_STOPWORDS: ClassVar[set[str]] = {
         "and",
         "the",
         "in",

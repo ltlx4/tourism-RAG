@@ -7,7 +7,6 @@ from .config import Settings
 from .providers import LLMProvider
 from .retrieval import HybridRetriever
 
-
 SYSTEM_PROMPT = """You are DXB Guide, a practical Dubai tourism assistant.
 Answer only from the supplied context. If the context does not support an answer, say so
 clearly and recommend the relevant official source. Give 3-5 concise bullets unless the

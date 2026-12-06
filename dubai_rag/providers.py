@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import math
 import re
@@ -105,7 +106,7 @@ class HashEmbedding(EmbeddingProvider):
         vector = [0.0] * self.dimensions
         normalized = re.sub(r"\s+", " ", text.lower()).strip()
         tokens = re.findall(r"[\w']+", normalized)
-        features = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
+        features = tokens + [f"{a}_{b}" for a, b in itertools.pairwise(tokens)]
         for feature in features:
             digest = hashlib.blake2b(feature.encode(), digest_size=8).digest()
             index = int.from_bytes(digest[:4], "little") % self.dimensions

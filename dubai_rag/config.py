@@ -41,7 +41,7 @@ class Settings:
     max_history: int
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         _load_dotenv()
         return cls(
             llm_provider=os.getenv("RAG_LLM_PROVIDER", "ollama"),

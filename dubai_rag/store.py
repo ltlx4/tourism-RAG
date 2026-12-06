@@ -121,8 +121,11 @@ class ChunkStore:
             source_url=row["source_url"],
             category=row["category"],
             ordinal=row["ordinal"],
-            retrieved_at=row["retrieved_at"] if "retrieved_at" in row.keys() else "",
-            source_type=row["source_type"] if "source_type" in row.keys() else "curated",
+            # sqlite3.Row membership tests values, so .keys() is required here.
+            retrieved_at=row["retrieved_at"] if "retrieved_at" in row.keys() else "",  # noqa: SIM118
+            source_type=(
+                row["source_type"] if "source_type" in row.keys() else "curated"  # noqa: SIM118
+            ),
             embedding=embedding,
         )
 

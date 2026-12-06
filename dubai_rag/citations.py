@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import re
 
-
 _CITATION = re.compile(r"\[(\d+)\]")
 _URL = re.compile(r"https?://\S+")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")

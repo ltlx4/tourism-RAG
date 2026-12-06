@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from functools import lru_cache
 import logging
+from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
