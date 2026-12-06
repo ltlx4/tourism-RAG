@@ -6,8 +6,9 @@ providers are swappable, and the complete default path runs locally.
 
 ## What makes it useful
 
-- Hybrid retrieval combines SQLite FTS5 with real `nomic-embed-text` semantic vectors.
-- Source-aware reciprocal rank fusion combines rank, score strength and result diversity.
+- Semantic retrieval with real `nomic-embed-text` vectors is the default, chosen by
+  benchmark. SQLite FTS5 keyword search, hybrid fusion and LLM reranking stay available as
+  configurable modes.
 - NumPy-vectorized similarity search caches normalized vectors instead of parsing every
   embedding on every request.
 - Answers carry numbered citations linked to official tourism sources; invalid citation
@@ -33,9 +34,9 @@ every question's rank under every mode and every generated answer, are in
 | Retrieval mode | Recall@1 | Recall@3 | Recall@5 | MRR | nDCG@5 | Mean latency | p95 latency |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Lexical only (SQLite FTS5, BM25) | 0.627 | 0.845 | 0.909 | 0.750 | 0.761 | 1.4 ms | 1.7 ms |
-| Semantic only (`nomic-embed-text`) | 0.845 | **0.991** | **0.991** | 0.913 | 0.913 | 27.9 ms | 40.2 ms |
+| **Semantic only (`nomic-embed-text`, default)** | 0.845 | **0.991** | **0.991** | 0.913 | 0.913 | 27.9 ms | 40.2 ms |
 | Plain RRF (ablation: fusion without source bonuses) | 0.791 | 0.936 | 0.982 | 0.874 | 0.884 | 25.5 ms | 31.9 ms |
-| **Hybrid, source-aware fusion (default)** | 0.709 | 0.927 | 0.964 | 0.822 | 0.836 | 27.7 ms | 35.4 ms |
+| Hybrid, source-aware fusion (default before v2) | 0.709 | 0.927 | 0.964 | 0.822 | 0.836 | 27.7 ms | 35.4 ms |
 | Hybrid + `qwen3.5:4b` rerank (opt-in) | **0.927** | 0.982 | **0.991** | **0.956** | **0.946** | 7,543 ms | 9,197 ms |
 
 All 110 answerable questions are scored in every row, rerank included. Recall@k counts a
@@ -43,8 +44,8 @@ question as answered when any file that contains the answer is among the top k d
 source files. All five modes retrieve both required files for all six cross-document
 questions within the top 5, except lexical-only (4 of 6).
 
-**What this shows.** The default hybrid mode is *worse* than semantic search alone
-(Recall@1 0.709 vs 0.845). Most of the loss comes from the source-aware score bonuses. The
+**What this shows.** The hybrid mode, which was the default before this benchmark, is
+*worse* than semantic search alone (Recall@1 0.709 vs 0.845). Most of the loss comes from the source-aware score bonuses. The
 lexical bonus (`0.01 × BM25 / best BM25`) is almost five times the entire reciprocal-rank gap
 between rank 1 and rank 10. Because it is normalised to the best lexical hit, it rewards
 chunks that only matched filler words such as "Dubai", "get" or "where". For example, "Can I
@@ -58,9 +59,15 @@ query on this machine (Intel Xeon W-2150B Mac, Ollama on its AMD GPU, shared wit
 loaded model). The fusion has deliberately not been retuned on this test set. Doing so would
 overfit the benchmark that judges it. A fair fix needs a separate development set.
 
+**Decision.** The default is now semantic retrieval. Choosing between existing modes is a
+far smaller fit to this test set than tuning fusion weights on it, and semantic search was
+also the clear winner on the hardest slice (paraphrased questions). Hybrid and plain RRF stay
+available through `RAG_RETRIEVAL_MODE`. The rerank row above was measured on hybrid
+candidates; reranking semantic candidates has not been benchmarked yet.
+
 Recall@1 by question type:
 
-| Question type (count) | Lexical | Semantic | Plain RRF | Hybrid (default) | Hybrid + rerank |
+| Question type (count) | Lexical | Semantic (default) | Plain RRF | Hybrid | Hybrid + rerank |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Paraphrase, avoids corpus wording (75) | 0.587 | 0.840 | 0.747 | 0.653 | 0.933 |
 | Direct lookup (12) | 0.917 | 0.917 | 0.917 | 1.000 | 1.000 |
@@ -85,6 +92,8 @@ before any v2 results were run. The original 16-question set
 0.938 and 1.000 Recall@1 on it, so it cannot tell the modes apart.
 
 ### Abstention on unanswerable questions
+
+These numbers were measured with the hybrid retriever, the default at the time.
 
 - **Grounded answer path (`qwen3.5:4b`).** The model said the context did not cover the
   question for 18 of 18 unanswerable questions. It also declined or hedged on 3 of 55
@@ -128,8 +137,8 @@ dubai-rag-eval --mode semantic                          # one mode on the v1 smo
 dubai-rag-eval --mode hybrid --dataset data/evaluation/retrieval_v2.jsonl
 ```
 
-`RAG_RETRIEVAL_MODE` (`hybrid`, `semantic`, `lexical` or `rrf`) selects the mode for the API
-and CLI. The default remains `hybrid`.
+`RAG_RETRIEVAL_MODE` (`semantic`, `hybrid`, `lexical` or `rrf`) selects the mode for the API
+and CLI. The default is `semantic`.
 
 ## Architecture
 
@@ -140,8 +149,8 @@ Markdown corpus
 
 Question
     -> zero-call conversation-aware query
-    -> lexical search + semantic search
-    -> source-aware rank fusion + diversity
+    -> semantic search (default; lexical, hybrid or plain RRF fusion selectable)
+    -> source diversity
     -> optional Qwen reranking (off by default)
     -> grounded Qwen answer
     -> citation validation + source cards + timings

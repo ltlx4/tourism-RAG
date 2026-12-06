@@ -62,7 +62,7 @@ class Settings:
             candidate_k=int(os.getenv("RAG_CANDIDATE_K", "18")),
             enable_rerank=_bool("RAG_ENABLE_RERANK", False),
             enable_query_rewrite=_bool("RAG_ENABLE_QUERY_REWRITE", False),
-            retrieval_mode=os.getenv("RAG_RETRIEVAL_MODE", "hybrid"),
+            retrieval_mode=os.getenv("RAG_RETRIEVAL_MODE", "semantic"),
             # Minimum best semantic similarity required to attempt an answer; 0 disables.
             # The scale depends on the embedding model, so calibrate it per model.
             abstain_threshold=float(os.getenv("RAG_ABSTAIN_THRESHOLD", "0")),

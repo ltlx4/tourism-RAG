@@ -14,10 +14,12 @@ RETRIEVAL_MODES = ("hybrid", "lexical", "semantic", "rrf")
 class HybridRetriever:
     """Retrieves chunks with FTS5, vectors, or source-aware fusion of both.
 
-    ``mode`` selects the candidate generator: ``hybrid`` (default) fuses lexical and
-    semantic rankings with source-aware score bonuses; ``rrf`` is the same fusion without
-    those bonuses (plain reciprocal rank fusion); ``lexical`` and ``semantic`` use one
-    ranking alone. The non-default modes exist mainly as evaluation baselines. Reranking
+    ``mode`` selects the candidate generator: ``semantic`` ranks by embedding similarity;
+    ``hybrid`` fuses lexical and semantic rankings with source-aware score bonuses; ``rrf``
+    is the same fusion without those bonuses (plain reciprocal rank fusion); ``lexical``
+    uses FTS5 alone. The application default is ``semantic`` (``RAG_RETRIEVAL_MODE``),
+    chosen from the v2 benchmark in the README. The constructor keeps ``hybrid`` as its
+    own default so earlier code and recorded benchmarks reproduce unchanged. Reranking
     and source diversification apply to every mode.
     """
 

@@ -97,11 +97,11 @@ def test_abstention_is_disabled_by_default(store: ChunkStore):
     assert llm.calls == 1
 
 
-def test_settings_defaults_keep_behaviour_unchanged(monkeypatch: pytest.MonkeyPatch):
+def test_settings_default_to_semantic_retrieval(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.delenv("RAG_RETRIEVAL_MODE", raising=False)
     monkeypatch.delenv("RAG_ABSTAIN_THRESHOLD", raising=False)
     monkeypatch.setattr("dubai_rag.config._load_dotenv", lambda *args, **kwargs: None)
     settings = Settings.from_env()
 
-    assert settings.retrieval_mode == "hybrid"
+    assert settings.retrieval_mode == "semantic"
     assert settings.abstain_threshold == 0.0

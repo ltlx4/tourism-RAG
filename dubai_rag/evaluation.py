@@ -419,7 +419,7 @@ def run_abstention(
     result: dict[str, object] = {
         "signal": (
             f"best cosine similarity ({embeddings.name}) among the chunks returned by the "
-            "default hybrid retriever"
+            "hybrid retriever"
         ),
         "threshold_rule": (
             "5th percentile of best similarity on the even-indexed half of the answerable "
@@ -540,7 +540,7 @@ def _abstention_rates(rows: list[dict], use_threshold: bool) -> dict[str, object
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark retrieval quality")
     parser.add_argument("--dataset", type=Path, default=None)
-    parser.add_argument("--mode", choices=RETRIEVAL_MODES, default="hybrid")
+    parser.add_argument("--mode", choices=RETRIEVAL_MODES, default="semantic")
     parser.add_argument("--rerank", action="store_true", help="Enable LLM reranking")
     parser.add_argument("--suite", action="store_true", help="Run the full v2 benchmark")
     parser.add_argument(
