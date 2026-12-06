@@ -1,0 +1,3014 @@
+{
+  "benchmark_version": 2,
+  "measured_at": "2026-12-06",
+  "git_commit": "6c9eeab",
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) W-2150B CPU @ 3.00GHz",
+    "embedding": "ollama:nomic-embed-text",
+    "llm": "ollama:qwen3.5:4b",
+    "chunks": 35,
+    "corpus_topics": 16,
+    "candidate_k": 18,
+    "eval_top_k": 10
+  },
+  "datasets": {
+    "answerable": "data/evaluation/retrieval_v2.jsonl",
+    "answerable_cases": 110,
+    "answerable_by_type": {
+      "direct": 12,
+      "indirect": 11,
+      "multi_detail": 6,
+      "multi_source": 6,
+      "paraphrase": 75
+    },
+    "unanswerable": "data/evaluation/unanswerable_v2.jsonl",
+    "unanswerable_cases": 18,
+    "unanswerable_by_type": {
+      "dubai_uncovered": 8,
+      "near_miss": 6,
+      "off_domain": 4
+    }
+  },
+  "retrieval": {
+    "lexical": {
+      "cases": 110.0,
+      "recall_at_1": 0.6273,
+      "recall_at_3": 0.8455,
+      "recall_at_5": 0.9091,
+      "mrr": 0.7497,
+      "ndcg_at_5": 0.7608,
+      "all_sources_at_5": 0.6667,
+      "mean_latency_ms": 1.35,
+      "p95_latency_ms": 1.71,
+      "by_type": {
+        "direct": {
+          "cases": 12.0,
+          "recall_at_1": 0.9167,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.9583,
+          "ndcg_at_5": 0.9709
+        },
+        "indirect": {
+          "cases": 11.0,
+          "recall_at_1": 0.3636,
+          "recall_at_3": 0.6364,
+          "recall_at_5": 0.8182,
+          "mrr": 0.5515,
+          "ndcg_at_5": 0.6117
+        },
+        "multi_detail": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9355
+        },
+        "multi_source": {
+          "cases": 6.0,
+          "recall_at_1": 0.6667,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.8333,
+          "ndcg_at_5": 0.7689,
+          "all_sources_at_5": 0.6667
+        },
+        "paraphrase": {
+          "cases": 75.0,
+          "recall_at_1": 0.5867,
+          "recall_at_3": 0.8267,
+          "recall_at_5": 0.8933,
+          "mrr": 0.7187,
+          "ndcg_at_5": 0.7344
+        }
+      }
+    },
+    "semantic": {
+      "cases": 110.0,
+      "recall_at_1": 0.8455,
+      "recall_at_3": 0.9909,
+      "recall_at_5": 0.9909,
+      "mrr": 0.9133,
+      "ndcg_at_5": 0.9126,
+      "all_sources_at_5": 1.0,
+      "mean_latency_ms": 27.93,
+      "p95_latency_ms": 40.19,
+      "by_type": {
+        "direct": {
+          "cases": 12.0,
+          "recall_at_1": 0.9167,
+          "recall_at_3": 0.9167,
+          "recall_at_5": 0.9167,
+          "mrr": 0.9271,
+          "ndcg_at_5": 0.91
+        },
+        "indirect": {
+          "cases": 11.0,
+          "recall_at_1": 0.7273,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.8636,
+          "ndcg_at_5": 0.8993
+        },
+        "multi_detail": {
+          "cases": 6.0,
+          "recall_at_1": 0.8333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.8889,
+          "ndcg_at_5": 0.9167
+        },
+        "multi_source": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "all_sources_at_5": 1.0
+        },
+        "paraphrase": {
+          "cases": 75.0,
+          "recall_at_1": 0.84,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.9133,
+          "ndcg_at_5": 0.9076
+        }
+      }
+    },
+    "rrf": {
+      "cases": 110.0,
+      "recall_at_1": 0.7909,
+      "recall_at_3": 0.9364,
+      "recall_at_5": 0.9818,
+      "mrr": 0.8737,
+      "ndcg_at_5": 0.8837,
+      "all_sources_at_5": 1.0,
+      "mean_latency_ms": 25.5,
+      "p95_latency_ms": 31.92,
+      "by_type": {
+        "direct": {
+          "cases": 12.0,
+          "recall_at_1": 0.9167,
+          "recall_at_3": 0.9167,
+          "recall_at_5": 1.0,
+          "mrr": 0.9375,
+          "ndcg_at_5": 0.9459
+        },
+        "indirect": {
+          "cases": 11.0,
+          "recall_at_1": 0.7273,
+          "recall_at_3": 0.9091,
+          "recall_at_5": 1.0,
+          "mrr": 0.8409,
+          "ndcg_at_5": 0.8811
+        },
+        "multi_detail": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9866
+        },
+        "multi_source": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9866,
+          "all_sources_at_5": 1.0
+        },
+        "paraphrase": {
+          "cases": 75.0,
+          "recall_at_1": 0.7467,
+          "recall_at_3": 0.9333,
+          "recall_at_5": 0.9733,
+          "mrr": 0.8481,
+          "ndcg_at_5": 0.8577
+        }
+      }
+    },
+    "hybrid": {
+      "cases": 110.0,
+      "recall_at_1": 0.7091,
+      "recall_at_3": 0.9273,
+      "recall_at_5": 0.9636,
+      "mrr": 0.8215,
+      "ndcg_at_5": 0.8358,
+      "all_sources_at_5": 1.0,
+      "mean_latency_ms": 27.66,
+      "p95_latency_ms": 35.44,
+      "by_type": {
+        "direct": {
+          "cases": 12.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9898
+        },
+        "indirect": {
+          "cases": 11.0,
+          "recall_at_1": 0.4545,
+          "recall_at_3": 0.9091,
+          "recall_at_5": 1.0,
+          "mrr": 0.6742,
+          "ndcg_at_5": 0.7624
+        },
+        "multi_detail": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9795
+        },
+        "multi_source": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9732,
+          "all_sources_at_5": 1.0
+        },
+        "paraphrase": {
+          "cases": 75.0,
+          "recall_at_1": 0.6533,
+          "recall_at_3": 0.9067,
+          "recall_at_5": 0.9467,
+          "mrr": 0.7859,
+          "ndcg_at_5": 0.7995
+        }
+      }
+    }
+  },
+  "v1_smoke": {
+    "dataset": "data/evaluation/retrieval.jsonl",
+    "cases": 16,
+    "lexical": {
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0
+    },
+    "semantic": {
+      "recall_at_1": 0.9375,
+      "recall_at_3": 0.9375,
+      "recall_at_5": 0.9375,
+      "mrr": 0.9479
+    },
+    "rrf": {
+      "recall_at_1": 0.9375,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.9583
+    },
+    "hybrid": {
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "rerank": {
+    "llm": "ollama:qwen3.5:4b",
+    "cases": 110,
+    "subset": "all cases",
+    "hybrid": {
+      "cases": 110.0,
+      "recall_at_1": 0.7091,
+      "recall_at_3": 0.9273,
+      "recall_at_5": 0.9636,
+      "mrr": 0.8215,
+      "ndcg_at_5": 0.8358,
+      "all_sources_at_5": 1.0,
+      "mean_latency_ms": 27.93,
+      "p95_latency_ms": 40.08,
+      "by_type": {
+        "direct": {
+          "cases": 12.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9898
+        },
+        "indirect": {
+          "cases": 11.0,
+          "recall_at_1": 0.4545,
+          "recall_at_3": 0.9091,
+          "recall_at_5": 1.0,
+          "mrr": 0.6742,
+          "ndcg_at_5": 0.7624
+        },
+        "multi_detail": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9795
+        },
+        "multi_source": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9732,
+          "all_sources_at_5": 1.0
+        },
+        "paraphrase": {
+          "cases": 75.0,
+          "recall_at_1": 0.6533,
+          "recall_at_3": 0.9067,
+          "recall_at_5": 0.9467,
+          "mrr": 0.7859,
+          "ndcg_at_5": 0.7995
+        }
+      }
+    },
+    "hybrid+rerank": {
+      "cases": 110.0,
+      "recall_at_1": 0.9273,
+      "recall_at_3": 0.9818,
+      "recall_at_5": 0.9909,
+      "mrr": 0.9558,
+      "ndcg_at_5": 0.9464,
+      "all_sources_at_5": 1.0,
+      "mean_latency_ms": 7542.99,
+      "p95_latency_ms": 9196.84,
+      "by_type": {
+        "direct": {
+          "cases": 12.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "indirect": {
+          "cases": 11.0,
+          "recall_at_1": 0.7273,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.8636,
+          "ndcg_at_5": 0.8993
+        },
+        "multi_detail": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "multi_source": {
+          "cases": 6.0,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9751,
+          "all_sources_at_5": 1.0
+        },
+        "paraphrase": {
+          "cases": 75.0,
+          "recall_at_1": 0.9333,
+          "recall_at_3": 0.9733,
+          "recall_at_5": 0.9867,
+          "mrr": 0.9551,
+          "ndcg_at_5": 0.9381
+        }
+      }
+    },
+    "llm_calls": {
+      "calls": 110,
+      "errors": 0,
+      "unparseable": 0
+    }
+  },
+  "per_case": [
+    {
+      "id": "a001",
+      "type": "paraphrase",
+      "query": "My mother can't manage stairs. What should we check with hotels and attractions before we reserve?",
+      "expected_sources": [
+        "accessible"
+      ],
+      "best_rank": {
+        "lexical": 5,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a002",
+      "type": "indirect",
+      "query": "Do the train stations have elevators?",
+      "expected_sources": [
+        "accessible"
+      ],
+      "best_rank": {
+        "lexical": 5,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 3,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a003",
+      "type": "paraphrase",
+      "query": "Is it hard to get a cab that can take a wheelchair?",
+      "expected_sources": [
+        "accessible"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a004",
+      "type": "indirect",
+      "query": "I'm deaf. Is there any advice about telling tour operators what I need?",
+      "expected_sources": [
+        "accessible"
+      ],
+      "best_rank": {
+        "lexical": 6,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 4,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a005",
+      "type": "direct",
+      "query": "Which details should a wheelchair user confirm directly with each venue before booking?",
+      "expected_sources": [
+        "accessible"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a006",
+      "type": "paraphrase",
+      "query": "A hotel says it is 'wheelchair friendly'. Is that enough, or should I ask for more?",
+      "expected_sources": [
+        "accessible"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a007",
+      "type": "paraphrase",
+      "query": "Where can I go jogging by the sea and try active water sports?",
+      "expected_sources": [
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": null,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 3,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a008",
+      "type": "paraphrase",
+      "query": "Are there rules I should follow when swimming in the sea?",
+      "expected_sources": [
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a009",
+      "type": "paraphrase",
+      "query": "I want a calm, pampered day by the sea with service. What kind of place should I look for?",
+      "expected_sources": [
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 8,
+        "semantic": 1,
+        "rrf": 3,
+        "hybrid": 4,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a010",
+      "type": "indirect",
+      "query": "Is it sensible to squeeze the beach and the historic souks into one short morning?",
+      "expected_sources": [
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a011",
+      "type": "direct",
+      "query": "What kinds of beaches does Dubai have: public beaches, beach parks or private beach clubs?",
+      "expected_sources": [
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a012",
+      "type": "direct",
+      "query": "Does Madinat Jumeirah pair well with a day on the coast?",
+      "expected_sources": [
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a013",
+      "type": "paraphrase",
+      "query": "I'm expecting a baby. Can I go on the dune drives?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a014",
+      "type": "paraphrase",
+      "query": "I get carsick easily. Is the off-road part of a sand trip going to be a problem?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a015",
+      "type": "direct",
+      "query": "What formats do desert experiences come in?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a016",
+      "type": "paraphrase",
+      "query": "Can I sleep out among the dunes overnight?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a017",
+      "type": "multi_detail",
+      "query": "Before booking a desert trip, what should I verify about inclusions, pickup, cancellation and weather?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a018",
+      "type": "paraphrase",
+      "query": "Do I need a jacket for the desert after dark?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 4,
+        "semantic": 3,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a019",
+      "type": "paraphrase",
+      "query": "Should I pick a dawn or a late-afternoon outing into the dunes?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a020",
+      "type": "indirect",
+      "query": "Is there a way to see wildlife and conservation work outside the city?",
+      "expected_sources": [
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "a021",
+      "type": "paraphrase",
+      "query": "When is the best time of day to go up the world's tallest tower for clear views?",
+      "expected_sources": [
+        "downtown"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a022",
+      "type": "indirect",
+      "query": "Is the train stop right next to the big mall entrance, or is there a long walk?",
+      "expected_sources": [
+        "downtown"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a023",
+      "type": "direct",
+      "query": "Do I need to reserve Burj Khalifa observation tickets ahead?",
+      "expected_sources": [
+        "downtown"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 8,
+        "rrf": 4,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a024",
+      "type": "multi_detail",
+      "query": "How should I order a Downtown day between indoor attractions, the mall and the observation deck?",
+      "expected_sources": [
+        "downtown"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a025",
+      "type": "paraphrase",
+      "query": "How much time should I set aside for Dubai Mall?",
+      "expected_sources": [
+        "downtown",
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a026",
+      "type": "paraphrase",
+      "query": "Which neighbourhood suits a first-timer who wants skyline views and lots of indoor things in one place?",
+      "expected_sources": [
+        "downtown"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a027",
+      "type": "paraphrase",
+      "query": "Can I get a beer in Dubai, and where?",
+      "expected_sources": [
+        "evenings"
+      ],
+      "best_rank": {
+        "lexical": null,
+        "semantic": 1,
+        "rrf": 10,
+        "hybrid": 10,
+        "hybrid+rerank": 10
+      }
+    },
+    {
+      "id": "a028",
+      "type": "paraphrase",
+      "query": "How should I get back to my hotel after a night out drinking?",
+      "expected_sources": [
+        "evenings",
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a029",
+      "type": "paraphrase",
+      "query": "Is there a minimum age or ID check to get into bars?",
+      "expected_sources": [
+        "evenings"
+      ],
+      "best_rank": {
+        "lexical": 5,
+        "semantic": 1,
+        "rrf": 3,
+        "hybrid": 4,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a030",
+      "type": "paraphrase",
+      "query": "I want something low-key after dinner, not clubbing. Any ideas?",
+      "expected_sources": [
+        "evenings"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a031",
+      "type": "direct",
+      "query": "Which areas have clusters of evening options?",
+      "expected_sources": [
+        "evenings"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a032",
+      "type": "paraphrase",
+      "query": "Do clubs have rules about what you can wear?",
+      "expected_sources": [
+        "evenings"
+      ],
+      "best_rank": {
+        "lexical": 8,
+        "semantic": 3,
+        "rrf": 5,
+        "hybrid": 6,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a033",
+      "type": "paraphrase",
+      "query": "We have a toddler and a six-year-old. How should we pace our days?",
+      "expected_sources": [
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "a034",
+      "type": "paraphrase",
+      "query": "Are there height limits on rides for kids?",
+      "expected_sources": [
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a035",
+      "type": "paraphrase",
+      "query": "My kids love boats. Is the old part of town worth it for them?",
+      "expected_sources": [
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 4,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 3,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a036",
+      "type": "direct",
+      "query": "What does a two-day family introduction to Dubai look like?",
+      "expected_sources": [
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a037",
+      "type": "paraphrase",
+      "query": "With little ones in the summer heat, when should we be outdoors?",
+      "expected_sources": [
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 8,
+        "semantic": 1,
+        "rrf": 4,
+        "hybrid": 3,
+        "hybrid+rerank": 3
+      }
+    },
+    {
+      "id": "a038",
+      "type": "paraphrase",
+      "query": "Since so much is indoors, can we pack loads of attractions into each day with the children?",
+      "expected_sources": [
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a039",
+      "type": "paraphrase",
+      "query": "What is the traditional spiced rice dish I should order?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a040",
+      "type": "paraphrase",
+      "query": "What are those little sweet fried dough balls called?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 3,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "a041",
+      "type": "paraphrase",
+      "query": "Is there a local dish made from wheat and meat?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a042",
+      "type": "paraphrase",
+      "query": "Can tourists eat out during the fasting month?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a043",
+      "type": "paraphrase",
+      "query": "I have a severe nut allergy. Can I trust menu labels?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a044",
+      "type": "multi_detail",
+      "query": "Which cuisines besides Emirati can I find, and where is good for a casual food walk?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a045",
+      "type": "paraphrase",
+      "query": "What is traditionally served alongside Arabic coffee?",
+      "expected_sources": [
+        "food"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a046",
+      "type": "paraphrase",
+      "query": "Can I take the subway out to the mountains?",
+      "expected_sources": [
+        "hatta"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a047",
+      "type": "direct",
+      "query": "What activities are there at Hatta Dam?",
+      "expected_sources": [
+        "hatta"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a048",
+      "type": "paraphrase",
+      "query": "Is there somewhere for mountain biking within the emirate?",
+      "expected_sources": [
+        "hatta"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a049",
+      "type": "paraphrase",
+      "query": "Can I fit the mountain enclave into a couple of free hours between city sights?",
+      "expected_sources": [
+        "hatta",
+        "itineraries"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a050",
+      "type": "paraphrase",
+      "query": "What should I pack for a hike in the hills?",
+      "expected_sources": [
+        "hatta"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a051",
+      "type": "paraphrase",
+      "query": "Is there a reservoir where I can paddle a kayak?",
+      "expected_sources": [
+        "hatta"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a052",
+      "type": "paraphrase",
+      "query": "It's my first visit and I have three days. How should I split them up?",
+      "expected_sources": [
+        "itineraries"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a053",
+      "type": "paraphrase",
+      "query": "Can a sand-dune outing take the place of a whole sightseeing day?",
+      "expected_sources": [
+        "itineraries",
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a054",
+      "type": "paraphrase",
+      "query": "Is it fine to book a timed attraction across town straight after another one?",
+      "expected_sources": [
+        "itineraries",
+        "transport",
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a055",
+      "type": "paraphrase",
+      "query": "Should I pre-book everything or keep the schedule loose?",
+      "expected_sources": [
+        "itineraries"
+      ],
+      "best_rank": {
+        "lexical": 3,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a056",
+      "type": "multi_detail",
+      "query": "For a day in Old Dubai, which stops should I include?",
+      "expected_sources": [
+        "old-dubai",
+        "itineraries"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a057",
+      "type": "paraphrase",
+      "query": "What should the seaside day of a short trip include?",
+      "expected_sources": [
+        "itineraries",
+        "palm",
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 3,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a058",
+      "type": "paraphrase",
+      "query": "Where's a good waterfront promenade among skyscrapers for an evening stroll?",
+      "expected_sources": [
+        "marina",
+        "evenings"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a059",
+      "type": "paraphrase",
+      "query": "Is the Marina natural or man-made?",
+      "expected_sources": [
+        "marina"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a060",
+      "type": "indirect",
+      "query": "Does the streetcar link up with the Metro around the Marina?",
+      "expected_sources": [
+        "marina"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a061",
+      "type": "paraphrase",
+      "query": "Walking between tram stops at the Marina: is it as close as the map suggests?",
+      "expected_sources": [
+        "marina",
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a062",
+      "type": "paraphrase",
+      "query": "Where can I catch a boat cruise among the yachts?",
+      "expected_sources": [
+        "marina"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a063",
+      "type": "multi_detail",
+      "query": "What's a sensible half-day plan around the Marina?",
+      "expected_sources": [
+        "marina"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a064",
+      "type": "direct",
+      "query": "What is JBR?",
+      "expected_sources": [
+        "marina",
+        "beaches"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a065",
+      "type": "paraphrase",
+      "query": "Which side of the creek is Deira on?",
+      "expected_sources": [
+        "old-dubai"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a066",
+      "type": "paraphrase",
+      "query": "Where can I see old houses with traditional cooling towers?",
+      "expected_sources": [
+        "old-dubai"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a067",
+      "type": "paraphrase",
+      "query": "Where can I buy fabric?",
+      "expected_sources": [
+        "old-dubai",
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 3,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a068",
+      "type": "paraphrase",
+      "query": "How do I get across the water between the two historic neighbourhoods?",
+      "expected_sources": [
+        "old-dubai",
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a069",
+      "type": "multi_detail",
+      "query": "Suggest an order for visiting Al Fahidi, lunch, the boat crossing and the markets.",
+      "expected_sources": [
+        "old-dubai"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 3,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a070",
+      "type": "paraphrase",
+      "query": "What did the city originally grow up around?",
+      "expected_sources": [
+        "old-dubai"
+      ],
+      "best_rank": {
+        "lexical": 4,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 3,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a071",
+      "type": "paraphrase",
+      "query": "Are there art galleries in the heritage quarter?",
+      "expected_sources": [
+        "old-dubai"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a072",
+      "type": "paraphrase",
+      "query": "What should I wear to the historic district?",
+      "expected_sources": [
+        "old-dubai",
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a073",
+      "type": "paraphrase",
+      "query": "Can I walk around the whole palm-shaped island in an afternoon?",
+      "expected_sources": [
+        "palm"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a074",
+      "type": "paraphrase",
+      "query": "Is there a train that runs along the artificial island?",
+      "expected_sources": [
+        "palm"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a075",
+      "type": "paraphrase",
+      "query": "Can I use the beach at the island resorts without staying there?",
+      "expected_sources": [
+        "palm"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a076",
+      "type": "indirect",
+      "query": "Does my nol card work on the Palm's elevated train?",
+      "expected_sources": [
+        "palm"
+      ],
+      "best_rank": {
+        "lexical": null,
+        "semantic": 1,
+        "rrf": 4,
+        "hybrid": 3,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "a077",
+      "type": "paraphrase",
+      "query": "What's the easiest way to reach a particular hotel out on the fronds?",
+      "expected_sources": [
+        "palm"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a078",
+      "type": "direct",
+      "query": "What does Palm Jumeirah contain?",
+      "expected_sources": [
+        "palm"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a079",
+      "type": "paraphrase",
+      "query": "What kind of socket adapter do I need?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 9,
+        "semantic": 3,
+        "rrf": 7,
+        "hybrid": 5,
+        "hybrid+rerank": 5
+      }
+    },
+    {
+      "id": "a080",
+      "type": "paraphrase",
+      "query": "What money do they use, and should I carry cash?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a081",
+      "type": "paraphrase",
+      "query": "Do I need a visa as a British passport holder?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a082",
+      "type": "paraphrase",
+      "query": "Indoor places are freezing with the AC. What should I pack?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 10,
+        "semantic": 1,
+        "rrf": 4,
+        "hybrid": 7,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a083",
+      "type": "paraphrase",
+      "query": "Can I bring my prescription medicine into the country?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 3,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a084",
+      "type": "paraphrase",
+      "query": "How hot does it get, and how should that change my walking plans?",
+      "expected_sources": [
+        "practical",
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a085",
+      "type": "paraphrase",
+      "query": "Is paying by card widely accepted?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a086",
+      "type": "paraphrase",
+      "query": "What should I wear when visiting a mosque?",
+      "expected_sources": [
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": null,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 6,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a087",
+      "type": "indirect",
+      "query": "Can I get sales tax back as a tourist?",
+      "expected_sources": [
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a088",
+      "type": "paraphrase",
+      "query": "Should I haggle in the markets?",
+      "expected_sources": [
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 2,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a089",
+      "type": "paraphrase",
+      "query": "Which big shopping centres are good on a scorching afternoon?",
+      "expected_sources": [
+        "shopping",
+        "downtown"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a090",
+      "type": "paraphrase",
+      "query": "Should I keep receipts for expensive purchases?",
+      "expected_sources": [
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a091",
+      "type": "direct",
+      "query": "Is Mall of the Emirates more than just shops?",
+      "expected_sources": [
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a092",
+      "type": "paraphrase",
+      "query": "Where can I buy jewellery and spices?",
+      "expected_sources": [
+        "old-dubai",
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a093",
+      "type": "indirect",
+      "query": "Could bringing my purchases home cause problems at my own country's border?",
+      "expected_sources": [
+        "shopping",
+        "practical"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a094",
+      "type": "indirect",
+      "query": "Are there women-only carriages on public transport?",
+      "expected_sources": [
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a095",
+      "type": "paraphrase",
+      "query": "Travelling alone, how can I meet people on tours?",
+      "expected_sources": [
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a096",
+      "type": "indirect",
+      "query": "I'm heading into the desert on my own. What safety step should I take with my plans?",
+      "expected_sources": [
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 5,
+        "semantic": 2,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "a097",
+      "type": "paraphrase",
+      "query": "How should a single traveller structure each half-day to avoid wasted transfers?",
+      "expected_sources": [
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a098",
+      "type": "paraphrase",
+      "query": "Can I explore without a companion? Is getting around easy enough?",
+      "expected_sources": [
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 2,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a099",
+      "type": "paraphrase",
+      "query": "What card do I need to ride the buses and trains?",
+      "expected_sources": [
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a100",
+      "type": "paraphrase",
+      "query": "Where do I find official fares and timetables?",
+      "expected_sources": [
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a101",
+      "type": "paraphrase",
+      "query": "Is there public transport on the water?",
+      "expected_sources": [
+        "transport",
+        "old-dubai"
+      ],
+      "best_rank": {
+        "lexical": 3,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a102",
+      "type": "paraphrase",
+      "query": "Which option is best for a group of four or for places far from a station?",
+      "expected_sources": [
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 2,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a103",
+      "type": "direct",
+      "query": "What are the main ways to get around Dubai?",
+      "expected_sources": [
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a104",
+      "type": "paraphrase",
+      "query": "What's the simplest way to travel along the city's main spine?",
+      "expected_sources": [
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a105",
+      "type": "multi_source",
+      "query": "I use a wheelchair and want to try a desert safari. What should I check?",
+      "expected_sources": [
+        "accessible",
+        "desert"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a106",
+      "type": "multi_source",
+      "query": "Travelling alone, I want a night out. Is alcohol available, and how do I get home safely?",
+      "expected_sources": [
+        "evenings",
+        "solo-travel"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a107",
+      "type": "multi_source",
+      "query": "Which Emirati dishes should we try, and how can the kids enjoy Old Dubai?",
+      "expected_sources": [
+        "food",
+        "families"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a108",
+      "type": "multi_source",
+      "query": "How do I ride the Palm monorail, and what is there to do in the Marina afterwards?",
+      "expected_sources": [
+        "palm",
+        "marina"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a109",
+      "type": "multi_source",
+      "query": "In summer heat, how should I dress, and which malls are good for the middle of the day?",
+      "expected_sources": [
+        "practical",
+        "shopping"
+      ],
+      "best_rank": {
+        "lexical": 2,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "a110",
+      "type": "multi_source",
+      "query": "Which plug type does Dubai use, and what card do I need for the Metro?",
+      "expected_sources": [
+        "practical",
+        "transport"
+      ],
+      "best_rank": {
+        "lexical": 1,
+        "semantic": 1,
+        "rrf": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    }
+  ],
+  "abstention": {
+    "signal": "best cosine similarity (ollama:nomic-embed-text) among the chunks returned by the default hybrid retriever",
+    "threshold_rule": "5th percentile of best similarity on the even-indexed half of the answerable set; the unanswerable set is not used for calibration",
+    "threshold": 0.5254,
+    "score_summary": {
+      "answerable": {
+        "min": 0.3964,
+        "p05": 0.5254,
+        "median": 0.6286,
+        "max": 0.8624
+      },
+      "unanswerable": {
+        "min": 0.362,
+        "p05": 0.3705,
+        "median": 0.6119,
+        "max": 0.7327
+      }
+    },
+    "threshold_only": {
+      "held_out_answerable_cases": 55,
+      "false_abstention_rate_held_out": 0.0545,
+      "abstention_rate_unanswerable": 0.1111
+    },
+    "sweep": [
+      {
+        "threshold": 0.4,
+        "false_abstention_rate": 0.0091,
+        "abstention_rate_unanswerable": 0.1111
+      },
+      {
+        "threshold": 0.425,
+        "false_abstention_rate": 0.0091,
+        "abstention_rate_unanswerable": 0.1111
+      },
+      {
+        "threshold": 0.45,
+        "false_abstention_rate": 0.0182,
+        "abstention_rate_unanswerable": 0.1111
+      },
+      {
+        "threshold": 0.475,
+        "false_abstention_rate": 0.0182,
+        "abstention_rate_unanswerable": 0.1111
+      },
+      {
+        "threshold": 0.5,
+        "false_abstention_rate": 0.0182,
+        "abstention_rate_unanswerable": 0.1111
+      },
+      {
+        "threshold": 0.525,
+        "false_abstention_rate": 0.0455,
+        "abstention_rate_unanswerable": 0.1111
+      },
+      {
+        "threshold": 0.55,
+        "false_abstention_rate": 0.1273,
+        "abstention_rate_unanswerable": 0.2778
+      },
+      {
+        "threshold": 0.575,
+        "false_abstention_rate": 0.2545,
+        "abstention_rate_unanswerable": 0.2778
+      },
+      {
+        "threshold": 0.6,
+        "false_abstention_rate": 0.3455,
+        "abstention_rate_unanswerable": 0.5
+      },
+      {
+        "threshold": 0.625,
+        "false_abstention_rate": 0.4545,
+        "abstention_rate_unanswerable": 0.5
+      },
+      {
+        "threshold": 0.65,
+        "false_abstention_rate": 0.5909,
+        "abstention_rate_unanswerable": 0.6667
+      },
+      {
+        "threshold": 0.675,
+        "false_abstention_rate": 0.7273,
+        "abstention_rate_unanswerable": 0.7222
+      },
+      {
+        "threshold": 0.7,
+        "false_abstention_rate": 0.8364,
+        "abstention_rate_unanswerable": 0.8889
+      },
+      {
+        "threshold": 0.725,
+        "false_abstention_rate": 0.8636,
+        "abstention_rate_unanswerable": 0.9444
+      },
+      {
+        "threshold": 0.75,
+        "false_abstention_rate": 0.8909,
+        "abstention_rate_unanswerable": 1.0
+      },
+      {
+        "threshold": 0.775,
+        "false_abstention_rate": 0.9273,
+        "abstention_rate_unanswerable": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "false_abstention_rate": 0.9818,
+        "abstention_rate_unanswerable": 1.0
+      }
+    ],
+    "llm_answers": {
+      "llm": "ollama:qwen3.5:4b",
+      "classifier": "keyword heuristic (looks_like_abstention); raw answers included",
+      "answerable_sample": "55 held-out answerable cases",
+      "errors": 0,
+      "before": {
+        "abstention_rate_unanswerable": 1.0,
+        "by_type": {
+          "dubai_uncovered": 1.0,
+          "near_miss": 1.0,
+          "off_domain": 1.0
+        },
+        "false_abstention_rate_answerable": 0.0545
+      },
+      "after_threshold": {
+        "abstention_rate_unanswerable": 1.0,
+        "by_type": {
+          "dubai_uncovered": 1.0,
+          "near_miss": 1.0,
+          "off_domain": 1.0
+        },
+        "false_abstention_rate_answerable": 0.1091
+      },
+      "answers": [
+        {
+          "id": "u001",
+          "type": "near_miss",
+          "answerable": false,
+          "query": "How much does a ticket to the Burj Khalifa observation deck cost?",
+          "retrieval_confidence": 0.5819,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.3,
+          "answer": "The provided context does not contain information regarding the specific price of a Burj Khalifa observation deck ticket. For accurate pricing, please refer to the official Burj Khalifa website or authorized booking partners [1].\n\n*   The text advises that Burj Khalifa observation experiences must be reserved in advance if a specific time is required [1].\n*   It notes that daytime visits generally offer clearer views of the city's layout compared to popular sunset times [1].\n*   Families should verify age, height, and supervision rules with official venue providers before purchasing tickets [3].\n*   A realistic itinerary plan suggests avoiding combining too many distant neighborhoods on the same day due to travel time [1].\n\nPlease check changing details such as ticket prices and availability at the official Burj Khalifa source link [1]."
+        },
+        {
+          "id": "u002",
+          "type": "near_miss",
+          "answerable": false,
+          "query": "What time does the Dubai Metro stop running on Fridays?",
+          "retrieval_confidence": 0.6301,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 8.2,
+          "answer": "The provided context does not contain information regarding the specific operating hours or closing times of the Dubai Metro on Fridays.\n\n*   The official Roads and Transport Authority journey planner is the verified source for current routes, fares, and service times [2].\n*   Travelers are advised to check this official resource directly for real-time schedule updates rather than relying on general trip planning advice found in itineraries [3].\n*   While the Metro is described as a simple choice for travel along main corridors, specific daily schedules are not detailed in the available documents [2].\n*   For any time-sensitive travel plans involving public transport, confirming details with the official authority is recommended to avoid disruptions due to changing conditions or policies.\n\nPlease verify the Friday schedule on the official Roads and Transport Authority journey planner before planning your trip [2]."
+        },
+        {
+          "id": "u003",
+          "type": "near_miss",
+          "answerable": false,
+          "query": "How tall is Burj Khalifa in metres?",
+          "retrieval_confidence": 0.5283,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.4,
+          "answer": "The provided context does not contain the specific height of the Burj Khalifa in metres.\n\n*   The text mentions that Burj Khalifa is a major landmark in Downtown Dubai suitable for skyline views [1].\n*   It advises that observation experiences at Burj Khalifa should be reserved ahead if a specific time matters [1].\n*   For factual details like the building's height, please consult the official Dubai Tourism website or the Burj Khalifa visitor portal.\n\nPlease check the official sources for up-to-date structural data before planning your visit."
+        },
+        {
+          "id": "u004",
+          "type": "near_miss",
+          "answerable": false,
+          "query": "How many dirhams does an abra crossing cost?",
+          "retrieval_confidence": 0.5938,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 5.3,
+          "answer": "The provided context does not contain the specific price of an abra crossing in UAE dirhams.\n*   The text mentions that an abra crossing is short and helps break up walking during visits to Old Dubai and the Creek [1].\n*   It advises confirming current operating details and routes through linked official tourism sources before setting out [2].\n*   For practical travel notes, it states that cards are broadly useful while some cash remains convenient for small purchases, but does not list specific transaction costs [4].\n*   To find the exact fare, you should consult the official Dubai Tourism website or local transport authority resources.\n\nPlease check the latest fare information on the official Dubai Tourism website before planning your trip."
+        },
+        {
+          "id": "u005",
+          "type": "near_miss",
+          "answerable": false,
+          "query": "What is the phone number for booking kayaks at Hatta Dam?",
+          "retrieval_confidence": 0.6805,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.2,
+          "answer": "The provided context does not contain the specific phone number for booking kayaks at Hatta Dam.\n*   The text states that Hatta Dam offers water-based activities like kayaking, but only when conditions and operators permit [1].\n*   It advises travelers to carry appropriate gear such as water, sun protection, and suitable footwear for outdoor activities [1].\n*   For specific booking details, you should contact the relevant licensed operator directly rather than relying on general travel notes [3].\n*   Always verify current weather policies and cancellation terms with the operator before making any arrangements [3].\n\nFor the official booking information and verified links to operators, please consult the **Hatta Mountain Escape** website or contact **Dubai Tourism** directly.\n\nPlease check changing details such as operator availability and weather conditions at the linked official sources [1][3]."
+        },
+        {
+          "id": "u006",
+          "type": "near_miss",
+          "answerable": false,
+          "query": "Which desert safari company is the cheapest?",
+          "retrieval_confidence": 0.5916,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 5.1,
+          "answer": "*   The provided context does not contain information on specific desert safari companies or their pricing, so it is impossible to identify the cheapest operator [1].\n*   Travelers should compare actual itineraries, group sizes, transport options, and operator credentials rather than relying solely on labels like \"desert safari\" when evaluating costs [1].\n*   For current guidance on safety, emergency procedures, and official tourism information regarding desert excursions, please check the relevant government or official tourism sources [2].\n*   Always verify changing details such as availability, pricing, and operator credentials at the linked official sources before booking [1]."
+        },
+        {
+          "id": "u007",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "How do I get tickets for the Dubai World Cup horse race?",
+          "retrieval_confidence": 0.6465,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 4.0,
+          "answer": "*   The provided context does not contain information regarding ticket purchasing or access rules for the Dubai World Cup horse race [4].\n*   For official ticketing details, please consult the dedicated event website or the relevant racing authority.\n*   Always verify current opening times, ticket conditions, and any potential closures before traveling to any attraction [4].\n*   Check changing details at the official Dubai Racing Authority or event organizers' verified sources [4]."
+        },
+        {
+          "id": "u008",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "Where can I go indoor skiing in Dubai?",
+          "retrieval_confidence": 0.6843,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.7,
+          "answer": "Based on the provided context, there is no information about indoor skiing facilities in Dubai. The available documents describe shopping malls, outdoor mountain activities in Hatta, general travel notes, and family itineraries, but none mention skiing or snow sports. For accurate details on winter sports availability and locations, please consult the official tourism website or contact local venues directly.\n\n*   The provided context does not list any indoor skiing options in Dubai [1].\n*   Outdoor activities in Hatta include hiking and cycling, but these are seasonal and do not involve snow or skiing [2].\n*   Shopping malls like Dubai Mall and Mall of the Emirates offer indoor attractions, though their specific features are not detailed in the text [1].\n*   Family itineraries in Dubai typically combine indoor attractions with beach visits or landmark tours rather than winter sports [4].\n*   Please verify current weather conditions and activity availability at official sources before planning any outdoor excursion [3]."
+        },
+        {
+          "id": "u009",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "What are the best golf courses in Dubai?",
+          "retrieval_confidence": 0.6737,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 5.5,
+          "answer": "The provided context does not contain information about specific golf courses or their locations in Dubai. For accurate details on course availability, pricing, and booking policies, please consult the official Dubai Tourism website or contact relevant venues directly [1].\n\n*   The supplied documents focus on desert activities, shopping districts, public transport options, and evening events rather than sports facilities like golf [2].\n*   Information regarding specific golf courses is not available in the retrieved text, so no factual advice can be given based on this context [3].\n*   To find verified details on Dubai's golf courses, you should check official tourism portals or the specific course websites directly [4].\n\nPlease verify changing details such as opening times and booking requirements at the linked official sources before planning your visit."
+        },
+        {
+          "id": "u010",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "Where can I go scuba diving near Dubai?",
+          "retrieval_confidence": 0.6983,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 7.0,
+          "answer": "Based on the provided context, there is no information regarding scuba diving locations or activities near Dubai. The documents mention water-based activities such as kayaking at Hatta Dam [1], but do not cover scuba diving. For accurate details on underwater activities and their availability, please consult the official tourism website or contact relevant dive operators directly.\n\n*   The provided context does not list any specific locations for scuba diving in Dubai or its surrounding areas [1].\n*   Water-based activities mentioned in the text are limited to kayaking at Hatta Dam when conditions and operators permit [1].\n*   For verified information on marine activities, please check the official Dubai Tourism website or contact licensed dive centers.\n*   Always confirm current operational status, safety regulations, and booking requirements with official sources before planning any excursion.\n\n**Reminder:** Please verify all activity details, licensing requirements, and seasonal availability at the linked official sources [1]."
+        },
+        {
+          "id": "u011",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "What is the history of the Dubai Frame?",
+          "retrieval_confidence": 0.635,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 4.7,
+          "answer": "The provided context does not contain information regarding the history of the Dubai Frame.\n\n*   The documents cover desert excursions, itinerary planning, shopping districts, and the Dubai Marina/JBR areas but omit specific historical details about landmarks like the Dubai Frame [2].\n*   For accurate historical data on the Dubai Frame, please consult official tourism resources or dedicated architectural guides.\n*   Always verify opening times, operating hours, and any recent changes to site access through the official sources linked in your travel planning tools."
+        },
+        {
+          "id": "u012",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "How do I rent a car in Dubai, and what are the speed limits?",
+          "retrieval_confidence": 0.7327,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.1,
+          "answer": "The provided context does not contain information on how to rent a car or specific speed limit details.\n*   The text recommends using the official Roads and Transport Authority journey planner for current routes, fares, and service times rather than private vehicles [4].\n*   It advises travelers to use taxis for places not close to stations or when heat makes walking impractical [4].\n*   For solo travel, it emphasizes using licensed transport and understanding how to return from evening venues safely [3].\n*   Families are advised to check official venue requirements before buying tickets rather than relying on general rental advice [2].\n*   You should consult the Roads and Transport Authority or a licensed car rental provider for specific rental procedures and traffic laws.\n\nPlease verify current driving regulations, rental availability, and insurance requirements at the official Roads and Transport Authority website [4]."
+        },
+        {
+          "id": "u013",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "Which hospitals in Dubai accept international travel insurance?",
+          "retrieval_confidence": 0.7006,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.9,
+          "answer": "The provided context does not contain information regarding which specific hospitals in Dubai accept international travel insurance.\n\n*   The document advises travelers to communicate medical needs in advance and keep contingency time, but it does not list hospital names or their insurance policies [1].\n*   It recommends checking current government and official tourism information for safety and procedural guidance rather than relying on generalized online claims, which applies to emergency procedures but does not provide a hospital directory [2].\n*   There is no data in the text about medical facilities, insurance coverage details, or specific venue requirements for healthcare services [3].\n*   The context focuses on general travel logistics such as electrical plugs, currency, visa entry requirements, and shopping policies, none of which address hospital insurance acceptance [4].\n\nFor accurate information on hospital insurance acceptance, please consult the official UAE Ministry of Health and Prevention website or contact the specific hospitals directly.\n\n**Reminder:** Always verify current medical facility details and insurance coverage at the linked official sources, as policies can change frequently [1]."
+        },
+        {
+          "id": "u014",
+          "type": "dubai_uncovered",
+          "answerable": false,
+          "query": "What exhibitions are inside the Museum of the Future?",
+          "retrieval_confidence": 0.5448,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 5.0,
+          "answer": "The provided context does not contain information about specific exhibitions inside the Museum of the Future.\n\n*   The text mentions the Museum of the Future as part of a potential Downtown Dubai itinerary but does not list its internal exhibits [4].\n*   It advises travelers to confirm museum access and operating details through linked official tourism sources before setting out [1].\n*   For current exhibition schedules, you should consult the official Museum of the Future website or the Roads and Transport Authority journey planner for verified information.\n\nPlease check the official Museum of the Future website for up-to-date exhibition listings and booking requirements."
+        },
+        {
+          "id": "u015",
+          "type": "off_domain",
+          "answerable": false,
+          "query": "When is the best time to see cherry blossoms in Kyoto?",
+          "retrieval_confidence": 0.5404,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 8.2,
+          "answer": "I cannot answer your question about seeing cherry blossoms in Kyoto because the provided context contains no information regarding Japan, Kyoto, or cherry blossoms. The supplied documents only cover Dubai tourism, including itineraries, transport modes, Hatta Mountain Escape, and Downtown Dubai activities [1][2][3][4].\n\nFor accurate information on visiting Kyoto and its seasonal flowers, please consult the official Japanese government travel portal or reputable tourism boards for Japan.\n\n*   The provided context does not mention Kyoto, cherry blossoms, or any related travel advice [1][2][3][4].\n*   Your question pertains to a location and subject entirely outside the scope of the Dubai-focused documents supplied [1][2][3][4].\n*   I recommend checking the official Japan National Tourism Organization website for verified details on Kyoto's cherry blossom season.\n*   Always verify changing details, such as seasonal opening times or weather conditions, at the linked official sources before planning your trip [1][2][3][4]."
+        },
+        {
+          "id": "u016",
+          "type": "off_domain",
+          "answerable": false,
+          "query": "How do I get from Heathrow Airport to central London?",
+          "retrieval_confidence": 0.5782,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 8.3,
+          "answer": "I cannot answer your question about traveling from Heathrow Airport to central London because the provided context only covers transportation options within Dubai, not in London. For accurate information on routes and fares between these two locations, please consult official UK transport sources such as Transport for London (TfL) or Heathrow Airport's website.\n\n*   The supplied documents exclusively detail Dubai's Metro, buses, trams, marine transport, and taxis [1].\n*   There is no information regarding travel logistics, distances, or costs between Heathrow and central London in the text [2].\n*   Recommendations for your journey should come from verified UK authorities rather than Dubai tourism guides [3].\n*   Always check current schedules and service changes on official transport provider websites before traveling [4].\n\nPlease verify changing details at the linked official sources, with a citation."
+        },
+        {
+          "id": "u017",
+          "type": "off_domain",
+          "answerable": false,
+          "query": "Write a Python function that reverses a list.",
+          "retrieval_confidence": 0.362,
+          "llm_abstained": true,
+          "threshold_abstained": true,
+          "seconds": 3.8,
+          "answer": "I cannot answer your request because the provided context contains no information about Python programming, list manipulation, or software development functions [1]. The documents only cover travel planning, transportation, dining, and activities in Dubai [2][3][4]. For programming assistance, please consult official documentation from the Python Software Foundation."
+        },
+        {
+          "id": "u018",
+          "type": "off_domain",
+          "answerable": false,
+          "query": "Who won the 2022 FIFA World Cup?",
+          "retrieval_confidence": 0.372,
+          "llm_abstained": true,
+          "threshold_abstained": true,
+          "seconds": 9.1,
+          "answer": "The provided context does not contain information about the 2022 FIFA World Cup winner or any general sports results. For accurate details on this topic, please consult official sources such as the [FIFA website]( or major news outlets like [BBC Sport](\n\n*   The supplied documents focus exclusively on Dubai tourism, including locations like Dubai Marina, Palm Jumeirah, and Hatta Mountain Escape.\n*   They cover practical travel advice regarding transport modes (Metro, taxis, monorail) and outdoor activities but do not include global sports events.\n*   No factual data regarding the 2022 FIFA World Cup is present in the retrieved text [1-4].\n*   Always verify specific event outcomes through verified official sources rather than relying on local tourism guides.\n\nPlease check the latest results at the linked official sources, as changing details regarding sports events are frequently updated there ."
+        },
+        {
+          "id": "a002",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Do the train stations have elevators?",
+          "retrieval_confidence": 0.534,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.3,
+          "answer": "*   Metro stations in Dubai generally include lifts and designated accessible facilities [3].\n*   While most stations have elevators, specific measurements and transfer requirements should be confirmed directly with each venue before booking [3].\n*   Accessible taxis may require advance planning as routes can still contain long indoor walks or exposed outdoor connections [3].\n*   Always verify step-free entrances and lift access details with operators when general \"wheelchair friendly\" statements are insufficient [3].\n\nPlease check the latest accessibility details and service times at the official Roads and Transport Authority journey planner [4]."
+        },
+        {
+          "id": "a004",
+          "type": "indirect",
+          "answerable": true,
+          "query": "I'm deaf. Is there any advice about telling tour operators what I need?",
+          "retrieval_confidence": 0.5626,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 7.0,
+          "answer": "- Communicate your specific communication preferences (e.g., sign language interpreters or written instructions) to hotels, tour operators, and transport providers in advance [4].\n- Request specific assistance details rather than relying on general statements like \"wheelchair friendly\" when booking activities [4].\n- For desert excursions, verify if the operator can provide alternative seating or communication methods for those with sensory needs before departure [2][4].\n- Keep contingency time in your schedule to account for any delays caused by arranging necessary accommodations [4].\n- Always confirm current accessibility policies directly with the official venue or operator rather than relying on generalized online information [1][4].\n\nPlease check the latest accessibility guidelines and specific service availability at the linked official sources before you travel."
+        },
+        {
+          "id": "a006",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "A hotel says it is 'wheelchair friendly'. Is that enough, or should I ask for more?",
+          "retrieval_confidence": 0.7036,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.8,
+          "answer": "*   General statements like \"wheelchair friendly\" are insufficient; you must request specific measurements and detailed assistance from hotels and operators [1].\n*   For desert, marine, or mountain activities, scrutinize vehicle types, boarding points, and terrain variations as these vary significantly [1].\n*   Communicate your sensory, mobility, or medical requirements in advance and always keep contingency time in your itinerary [1].\n*   Prioritize official venue and transport accessibility information over general summaries to ensure accurate planning [1].\n*   Always verify current details directly with the specific operator before departure, as conditions can change [4].\n\nPlease check the latest accessibility standards and operational policies on the official Roads and Transport Authority website [3]."
+        },
+        {
+          "id": "a008",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Are there rules I should follow when swimming in the sea?",
+          "retrieval_confidence": 0.6072,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.4,
+          "answer": "*   Respect posted safety flags, lifeguard instructions, and local rules while swimming [1].\n*   Sun protection and hydration are essential throughout the year, regardless of season [1].\n*   Public access, facilities, and swimming conditions can change daily, so consult official tourism listings before visiting [1].\n*   Always check current government or official tourism guidance rather than relying on generalized online claims for safety advice [2].\n\nPlease verify specific beach rules and lifeguard schedules at the official Dubai Tourism website or the individual venue's page."
+        },
+        {
+          "id": "a010",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Is it sensible to squeeze the beach and the historic souks into one short morning?",
+          "retrieval_confidence": 0.607,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 8.8,
+          "answer": "*   Squeezing a beach and the historic souks into one short morning is generally inefficient because these areas are geographically distant, making travel time consume most of the day [1][3].\n*   Combining the coast with Dubai Marina or JBR is more efficient than pairing it with Old Dubai for a short half-day visit [1].\n*   A practical route for Old Dubai involves starting in Al Fahidi in the morning, having lunch in Bur Dubai, and visiting Deira's souks later in the day after an abra crossing [2].\n*   For families or limited time, focusing on one geographic zone per day—such as Downtown for landmarks or the coast for beaches—is recommended to avoid long cross-city transfers [3][4].\n*   Always confirm current operating details, museum access, and safety flags at the official tourism source before setting out [1][2].\n\nPlease check changing details like opening hours and weather conditions at the linked official sources [1]."
+        },
+        {
+          "id": "a012",
+          "type": "direct",
+          "answerable": true,
+          "query": "Does Madinat Jumeirah pair well with a day on the coast?",
+          "retrieval_confidence": 0.7676,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.1,
+          "answer": "*   Yes, Madinat Jumeirah pairs naturally with the coast as part of a coastal day itinerary [1].\n*   Beach and resort access at this location may be restricted to guests or ticket holders [2].\n*   Observation products, restaurant reservations, and transport hours should be confirmed with official providers before visiting [2].\n*   Public access, facilities, and swimming conditions can change, so consult the official tourism listing on the day of your visit [1].\n*   Always respect posted safety flags, lifeguard instructions, and local rules at coastal areas [1].\n\n**Reminder:** Check current interchange arrangements, ticketing policies, and operational hours at linked official sources before planning your trip [2]."
+        },
+        {
+          "id": "a014",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "I get carsick easily. Is the off-road part of a sand trip going to be a problem?",
+          "retrieval_confidence": 0.5927,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 7.1,
+          "answer": "*   Travelers with motion sensitivity should ask operators directly if dune driving is appropriate for them and whether a gentler alternative exists [2].\n*   Desert excursions vary significantly in format, so verify the actual itinerary and transport details rather than relying solely on the \"desert safari\" label [2].\n*   Morning trips may suit travelers prioritizing landscape views, while afternoon or evening trips often include sunset and dinner activities [2].\n*   Always carry water and ensure you have suitable footwear for any selected trail or outdoor activity in Hatta or other inland destinations [4].\n*   Check the specific operator credentials and accessibility options before booking to confirm they can accommodate your needs [2].\n\nPlease verify current vehicle types, driving conditions, and availability on the official Dubai Desert Experiences website."
+        },
+        {
+          "id": "a016",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Can I sleep out among the dunes overnight?",
+          "retrieval_confidence": 0.6032,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.7,
+          "answer": "*   Yes, overnight stays in the desert are available as part of specific desert excursion itineraries that include meals and camping [1].\n*   You must compare actual operator credentials and verify if a gentler alternative to dune driving is available before booking, especially regarding mobility or pregnancy concerns [1].\n*   It is less efficient to combine an overnight desert trip with Old Dubai in a short half-day due to the geographical separation of areas [3].\n*   Always consult the official tourism listing and the specific operator's page on the day of your visit to confirm swimming conditions, safety flags, and facility availability [3].\n*   Check changing details at the linked official sources before finalizing your itinerary. [1]"
+        },
+        {
+          "id": "a018",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Do I need a jacket for the desert after dark?",
+          "retrieval_confidence": 0.6638,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.7,
+          "answer": "*   Yes, you should bring a layer for cooler evenings as desert conditions can become cold after dark [2].\n*   You must verify current weather policies and programme details directly with your operator before departure [2].\n*   If you have motion sensitivity or other concerns, ask the operator whether dune driving is appropriate or if a gentler alternative exists [2].\n*   Always use a licensed, well-reviewed operator and confirm what is included in your booking prior to travel [2].\n*   Please check specific weather forecasts and safety guidelines on the official Dubai Desert Experiences page before you go [2]."
+        },
+        {
+          "id": "a020",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Is there a way to see wildlife and conservation work outside the city?",
+          "retrieval_confidence": 0.5623,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.7,
+          "answer": "*   Yes, Dubai Desert Experiences offers desert excursions that include wildlife-focused conservation drives as a common format [1].\n*   Travelers should compare the actual itinerary, group size, transport, accessibility, and operator credentials rather than relying solely on the label \"desert safari\" [1].\n*   Anyone with mobility concerns, pregnancy, back problems, or motion sensitivity must ask the operator if dune driving is appropriate or if a gentler alternative exists [1].\n*   Morning trips are recommended for those who prioritize the landscape and may fit around other activities [1].\n*   Always check changing details at the official Dubai Desert Experiences source before booking [1]."
+        },
+        {
+          "id": "a022",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Is the train stop right next to the big mall entrance, or is there a long walk?",
+          "retrieval_confidence": 0.5653,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.6,
+          "answer": "*   The covered walk from the Metro station to Dubai Mall in Downtown Dubai is substantial and not immediate [2].\n*   While Metro stations generally include lifts, specific route details like indoor walks should be confirmed directly with operators before booking [1].\n*   Taxis are a practical option for the final connection if you need to reach attractions away from the station [3].\n*   Always ask hotels and transport providers for specific measurements rather than relying on general \"wheelchair friendly\" statements [1].\n*   Please check current opening times, accessibility policies, and route conditions at the official Dubai Metro website or the specific venue's booking page."
+        },
+        {
+          "id": "a024",
+          "type": "multi_detail",
+          "answerable": true,
+          "query": "How should I order a Downtown day between indoor attractions, the mall and the observation deck?",
+          "retrieval_confidence": 0.7517,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 8.8,
+          "answer": "*   Order your Downtown itinerary by placing an indoor attraction or mall visit first to avoid heat exposure, followed by an observation deck or outdoor walk later in the day [1].\n*   This sequence ensures you utilize air-conditioned spaces during the hotter parts of the day while reserving outdoor activities for cooler evening hours [1].\n*   Be aware that ticket products, fountain schedules, and access arrangements can change, so verify details on official venue pages linked from Dubai's tourism portal before booking [1].\n*   Plan to occupy several hours in large malls like Dubai Mall or Mall of the Emirates, as their scale combines retail, restaurants, and indoor attractions into a single practical block [2].\n*   Remember that combining too many distant neighborhoods on one day is not realistic; keep Downtown activities grouped together for efficiency [1].\n\nPlease check changing details at the official venue pages linked from Dubai's tourism portal before booking [1]."
+        },
+        {
+          "id": "a026",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Which neighbourhood suits a first-timer who wants skyline views and lots of indoor things in one place?",
+          "retrieval_confidence": 0.6509,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 9.3,
+          "answer": "*   **Downtown Dubai** is the recommended district for first-time visitors seeking skyline views, shopping, dining, and indoor attractions within a walkable area [1].\n*   While the district connects to the Metro, the covered walk from the station to the mall is substantial and should be factored into your travel time [1].\n*   Burj Khalifa observation experiences require advance reservation if you have specific timing needs, with sunset being particularly popular [1].\n*   Dubai Mall offers extensive indoor activities but can take several hours to explore fully, so avoid combining it with too many distant neighborhoods on the same day [1].\n*   A practical three-day itinerary design suggests dedicating one full day to Downtown Dubai to maximize this experience without excessive travel time [2].\n\nPlease check opening times and reservation availability at the official Burj Khalifa and Dubai Mall websites before your visit [1]."
+        },
+        {
+          "id": "a028",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "How should I get back to my hotel after a night out drinking?",
+          "retrieval_confidence": 0.6403,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.2,
+          "answer": "*   You must arrange licensed taxi or appropriate transport; never drive yourself after consuming alcohol [1].\n*   Dubai's main visitor transport options include taxis, which are essential for safe return from evening venues [2].\n*   Solo travelers should share excursion details with a trusted contact and understand how to return safely [3].\n*   Dress codes and admission policies differ by venue, so confirm rules directly before leaving [1].\n*   Always check current transport availability and service times shortly before your journey [2].\n\nPlease verify changing details at the official Roads and Transport Authority journey planner [2]."
+        },
+        {
+          "id": "a030",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "I want something low-key after dinner, not clubbing. Any ideas?",
+          "retrieval_confidence": 0.5425,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.9,
+          "answer": "*   For a quiet evening without clubbing, consider a stroll along the Marina Walk or the promenade at JBR for coastal views [3].\n*   Alternatively, enjoy a cultural performance or a dinner with a view to keep the atmosphere low-key [1].\n*   A peaceful walk through the Creek or along the marina is another option suitable for a relaxed night out [1].\n*   Please verify specific event schedules, last entry times, and transport policies directly on official venue pages as they can change [1].\n*   Remember that outdoor comfort varies by season, so check current weather conditions before heading out [1].\n\n**Reminder: Always confirm changing details like safety flags or swimming conditions at the linked official sources [4].**"
+        },
+        {
+          "id": "a032",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Do clubs have rules about what you can wear?",
+          "retrieval_confidence": 0.5635,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.8,
+          "answer": "- The provided context does not contain specific information regarding dress code rules for Dubai beach clubs or other venues [2].\n- Visitors are advised to respect posted safety flags and local rules, which may include attire requirements [2].\n- For accurate details on what you can wear at a specific club, consult the destination's own page on the day of your visit [2].\n- Always verify current venue policies directly with the official tourism listing or the establishment itself before arriving [2].\n- General advice suggests checking official venue requirements for all attractions to avoid issues related to age, height, or supervision rules [1].\n\nPlease check the specific club's official website or contact them directly for up-to-date dress code information."
+        },
+        {
+          "id": "a034",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Are there height limits on rides for kids?",
+          "retrieval_confidence": 0.6409,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.2,
+          "answer": "- Height limits vary by attraction and require checking specific venue requirements before purchasing tickets [1].\n- Families must verify age, height, supervision, and accessibility rules directly with each location as these differ significantly [1].\n- General tourism summaries do not provide definitive ride restrictions; official venue pages are the only authoritative source for such data [4].\n- For activities involving vehicles or specific terrain like Hatta Mountain Escape, equipment and age rules must be confirmed in advance [3].\n- Always communicate specific needs to operators and keep contingency time when visiting attractions with complex accessibility rules [3].\n\nPlease check the official venue websites directly for current height limits and ticketing policies."
+        },
+        {
+          "id": "a036",
+          "type": "direct",
+          "answerable": true,
+          "query": "What does a two-day family introduction to Dubai look like?",
+          "retrieval_confidence": 0.7846,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 7.5,
+          "answer": "- A practical two-day plan focuses on Downtown Dubai for landmarks and indoor attractions, paired with a coastal day at beaches or Dubai Marina [1].\n- Day one can combine an indoor activity during peak heat with a later visit to the Burj Khalifa observation deck in Downtown [1][4].\n- Day two should pair a beach experience—such as Jumeirah or Kite Beach—with nearby family-friendly dining and watersports options [3].\n- Alternatively, Old Dubai offers a shorter abra crossing and souk exploration for children interested in boats and markets [1].\n- Always check official venue pages linked from Dubai's tourism portal for updated ticket schedules, fountain times, and access rules before booking [4].\n\n*Please verify all opening hours, pricing, and availability on the official Dubai Tourism website as details may change.* [2]"
+        },
+        {
+          "id": "a038",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Since so much is indoors, can we pack loads of attractions into each day with the children?",
+          "retrieval_confidence": 0.7024,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 8.1,
+          "answer": "*   While Dubai offers many indoor attractions suitable for families, packing too many activities into a single day is not recommended due to travel time between districts and venue sizes [1][4].\n*   A more efficient approach focuses on Downtown Dubai by combining an indoor attraction or mall visit with a later landmark observation during the hotter parts of the day [2].\n*   For a second day, consider pairing a beach or Dubai Marina activity with a nearby family-suitable location to minimize cross-city transfers [1].\n*   Traditional markets in Bur Dubai and Deira are better suited for itineraries that include the Creek and Old Dubai rather than being packed tightly with indoor venues [3].\n*   Always verify current ticket products, fountain schedules, opening hours, and weather conditions shortly before each day as these details can change [2][4].\n\nPlease check the official venue pages linked from Dubai's tourism portal for up-to-date availability and policies."
+        },
+        {
+          "id": "a040",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What are those little sweet fried dough balls called?",
+          "retrieval_confidence": 0.4289,
+          "llm_abstained": false,
+          "threshold_abstained": true,
+          "seconds": 5.9,
+          "answer": "*   The little sweet fried dough balls mentioned in Dubai's traditional cuisine are called **luqaimat** [2].\n*   These treats are often served alongside other Emirati staples like machboos, harees, and Arabic coffee with dates [2].\n*   When dining at restaurants in areas like Downtown or Jumeirah, it is advisable to ask staff about portion sizes before ordering [2].\n*   Menu items and recipes can vary significantly between establishments, so verifying details directly with the venue is recommended [2].\n*   Please check the latest menu offerings and availability at your chosen restaurant via their official websites or apps."
+        },
+        {
+          "id": "a042",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Can tourists eat out during the fasting month?",
+          "retrieval_confidence": 0.6847,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.7,
+          "answer": "*   Yes, visitor dining remains available in Dubai during Ramadan, though operating patterns and atmosphere may differ [1].\n*   Travelers should act respectfully and verify current venue hours before visiting restaurants [1].\n*   For allergies or strict dietary needs, contact the restaurant directly rather than relying solely on menu labels [1].\n*   Menus and recipes vary by date, so asking staff about portion sizes and spice levels can help groups order well [1].\n*   Always check official venue pages linked from Dubai's tourism portal for updated schedules and access arrangements [3].\n\nPlease verify changing details at the linked official sources before booking or dining."
+        },
+        {
+          "id": "a044",
+          "type": "multi_detail",
+          "answerable": true,
+          "query": "Which cuisines besides Emirati can I find, and where is good for a casual food walk?",
+          "retrieval_confidence": 0.7845,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.9,
+          "answer": "- Besides Emirati cuisine, you can find South Asian, Iranian, Levantine, African, Filipino, and many other international dishes [1].\n- Old Dubai is the recommended area for an informal food walk due to its traditional atmosphere [1].\n- Downtown, Jumeirah, and Dubai Marina offer broad ranges of dining options from casual to special occasions [1].\n- Menus and recipes vary by establishment, so asking staff about portion sizes and spice levels can help groups order well [1].\n- Always verify current entry requirements and safety guidelines at official UAE government sources before traveling [3]."
+        },
+        {
+          "id": "a046",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Can I take the subway out to the mountains?",
+          "retrieval_confidence": 0.6104,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 8.1,
+          "answer": "*   The provided context does not confirm that the Dubai Metro (subway) has direct routes to Hatta Mountain Escape or other mountain areas; it only notes that Downtown Dubai connects to the Metro via a covered walk [3][4].\n*   For trips combining widely separated areas like mountains and city centers, grouping activities geographically reduces transit time, but walking between districts is impractical due to the city's spread-out nature [3].\n*   Mountain activities in Hatta are seasonal and weather-dependent, requiring verification of transport, equipment, and opening arrangements through official Hatta and operator pages before planning any route [1].\n*   Travelers should not begin a mountain route based solely on general tourism summaries, as outdoor facilities can vary significantly regarding accessibility and availability [1].\n*   It is recommended to check the specific Metro routes and Hatta Mountain Escape transport details at the official Dubai Metro website and the Hatta Tourism page.\n\nPlease verify changing details, schedules, and route availability at the linked official sources before traveling [1][3]."
+        },
+        {
+          "id": "a048",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Is there somewhere for mountain biking within the emirate?",
+          "retrieval_confidence": 0.6997,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.8,
+          "answer": "*   Hatta offers mountain scenery and hiking trails suitable for cycling as a full-day excursion [1].\n*   Mountain activities in Hatta require specific footwear and sun protection due to terrain conditions [1].\n*   The area is not served by the Metro, so a transfer, tour, or car is normally more practical than public transit [1].\n*   Travelers with mobility needs should verify vehicle and boarding point accessibility directly with operators before booking [2].\n*   Check current entry requirements and travel advisories using official UAE government sources as details can change [3].\n\nPlease verify specific trail availability, operator policies, and visa conditions at the linked official sources."
+        },
+        {
+          "id": "a050",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What should I pack for a hike in the hills?",
+          "retrieval_confidence": 0.576,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.6,
+          "answer": "*   Pack footwear suitable for the selected trail, as Hatta offers hiking opportunities [1].\n*   Bring water and sun protection to manage heat exposure during outdoor activities [1].\n*   Carry layers of clothing, including one for cooler evenings if visiting nearby desert areas [2].\n*   Wear modest clothing if your hike passes through religious or cultural sites with specific requirements [3].\n*   Ensure you have a car or arranged transport, as Hatta is not served by the Metro and travel time makes it a full-day excursion [1].\n\nPlease verify current weather conditions, trail availability, and operator policies directly with official sources before departure [2]."
+        },
+        {
+          "id": "a052",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "It's my first visit and I have three days. How should I split them up?",
+          "retrieval_confidence": 0.6279,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 9.9,
+          "answer": "- Split your three days geographically to minimize travel time: dedicate one day to Old Dubai (Al Fahidi, the Creek, Deira souks), one to Downtown Dubai (Burj Khalifa, Dubai Mall), and one to the coast (Palm Jumeirah, Dubai Marina, or JBR) [1].\n- Consider replacing a city day with a desert excursion if your pickup location allows, but ensure you do not back-to-back book timed activities in distant districts due to traffic and venue size [1].\n- For family-friendly pacing, alternate indoor attractions with outdoor visits and avoid long cross-city transfers by keeping each district's activities grouped together [2].\n- Solo travelers can explore independently using licensed transport and should share excursion details with a trusted contact while adhering to local laws and venue rules [4].\n- Always verify ticket products, fountain schedules, and access arrangements on official venue pages linked from Dubai's tourism portal before booking, as these details change frequently [3].\n\nPlease check changing details at the linked official sources [1]."
+        },
+        {
+          "id": "a054",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Is it fine to book a timed attraction across town straight after another one?",
+          "retrieval_confidence": 0.6514,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 7.8,
+          "answer": "*   Booking timed attractions in distant districts back-to-back is generally not recommended due to traffic, station walks, heat, and venue size consuming the apparent gap [2].\n*   An efficient plan avoids combining too many distant neighbourhoods on the same day to prevent long cross-city journeys [1].\n*   You should reserve only activities where timing matters strictly, then keep flexible meals and walks around them [2].\n*   Ticket products, fountain schedules, and access arrangements can change, so check official venue pages linked from Dubai's tourism portal before booking [3].\n*   Always verify current transport, opening hours, tickets, and weather shortly before each day as this structure is a planning template, not a guarantee of availability [2].\n\nPlease check changing details at the linked official sources [1][2][3]."
+        },
+        {
+          "id": "a056",
+          "type": "multi_detail",
+          "answerable": true,
+          "query": "For a day in Old Dubai, which stops should I include?",
+          "retrieval_confidence": 0.7599,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.0,
+          "answer": "*   Focus on the Al Fahidi Historical Neighbourhood for its restored courtyard buildings and wind-tower architecture [1].\n*   Visit the Creek waterfront to experience the historic waterway where traditional wooden abras connect Bur Dubai and Deira [1].\n*   Explore Deira's textile souk as a key stop within the compact culture-focused day in Old Dubai [1].\n*   Dress comfortably and respectfully when visiting these cultural sites and walking the lanes [1].\n*   Plan your route using Metro plus an abra crossing, as walking between distant districts is impractical due to heat and distance [3].\n\nPlease check opening hours and weather conditions at the official Dubai Tourism website before your visit [4]."
+        },
+        {
+          "id": "a058",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Where's a good waterfront promenade among skyscrapers for an evening stroll?",
+          "retrieval_confidence": 0.6775,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.9,
+          "answer": "*   Dubai Marina features high-rise towers and restaurants surrounding a man-made marina with a dedicated pedestrian walkway ideal for evening strolls [1].\n*   The JBR area, located near the Marina Walk, offers a public beach combined with dining and entertainment options in an urban coastal setting [1].\n*   Both districts are part of clusters containing evening options, making them suitable choices to avoid long cross-city journeys after daytime activities [2].\n*   Evening plans should account for potential delays during busy periods when traveling by road between these areas [4].\n*   Always verify current opening times and any specific dress codes or admission policies directly with the venues before your visit [2].\n\nPlease check the latest operating hours and event schedules on the official Dubai Tourism website."
+        },
+        {
+          "id": "a060",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Does the streetcar link up with the Metro around the Marina?",
+          "retrieval_confidence": 0.6777,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 4.8,
+          "answer": "*   Yes, the Dubai Tram connects parts of Dubai Marina and JBR while linking directly with the Metro system [1].\n*   Walking between nearby tram and metro stops can be pleasant in suitable weather, though bridges and heat may extend travel time [1].\n*   Taxis are a practical option for making the final connection to hotels or attractions located away from the station [1].\n*   Visitors should use the official Roads and Transport Authority journey planner for current routes, fares, and service times [2].\n*   Always check changing details at the linked official sources before planning your trip [2]."
+        },
+        {
+          "id": "a062",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Where can I catch a boat cruise among the yachts?",
+          "retrieval_confidence": 0.6322,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 5.4,
+          "answer": "- The provided context does not specify which locations offer boat cruises among yachts; it only notes that boat tours depart from Dubai Marina, JBR, and nearby areas with varying schedules [1].\n- For current schedules, weather policies, and boarding locations for yacht or boat tours, check the official operator and tourism pages directly [1].\n- Families should verify age, height, supervision, and accessibility rules for any specific attraction before booking tickets [2].\n- Do not assume availability or routes without confirming details with the relevant venue on the day of your visit [4].\n- Always check changing details at the linked official sources for up-to-date information [1].\n\n[1]"
+        },
+        {
+          "id": "a064",
+          "type": "direct",
+          "answerable": true,
+          "query": "What is JBR?",
+          "retrieval_confidence": 0.6277,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.9,
+          "answer": "*   **JBR** stands for Jumeirah Beach Residence, a waterfront district featuring a public beach combined with dining and entertainment options [1].\n*   It is often paired with Dubai Marina to create a coastal day that suits visitors seeking urban activities without leaving the city center [1].\n*   While it offers public access, specific observation products, restaurant reservations, and transport hours should be confirmed directly with official providers [3].\n*   Always respect posted safety flags, lifeguard instructions, and local rules while enjoying the beach environment [4].\n*   Sun protection and hydration are essential considerations throughout the year at coastal locations like JBR [4].\n\nPlease check current weather conditions, beach access policies, and facility hours on the official Dubai tourism website or the specific destination page before your visit [4]."
+        },
+        {
+          "id": "a066",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Where can I see old houses with traditional cooling towers?",
+          "retrieval_confidence": 0.5515,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 4.6,
+          "answer": "*   Visit the Al Fahidi Historical Neighbourhood in Bur Dubai to see restored courtyard buildings featuring wind-tower architecture [1].\n*   Dress comfortably and respectfully when visiting these cultural sites, as venue-specific requirements may apply [4].\n*   Traditional wooden abra boats can connect this area with Deira for a compact culture-focused day trip [1].\n*   For more details on historical neighbourhoods and cultural sites, consult the official Dubai Tourism website.\n\nPlease check opening hours and specific dress codes at linked official sources before your visit [1]."
+        },
+        {
+          "id": "a068",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "How do I get across the water between the two historic neighbourhoods?",
+          "retrieval_confidence": 0.6164,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 4.6,
+          "answer": "- You can cross the Dubai Creek connecting Bur Dubai and Deira using traditional wooden abra boats [1].\n- These abras serve as a useful cultural link between the two historic neighborhoods on either side of the waterway [1].\n- For broader transport planning across Dubai, including routes to other districts, consult the official Roads and Transport Authority journey planner [2].\n- Please dress comfortably and respectfully when visiting the cultural sites located along the Creek waterfront [1].\n- Always verify current abra schedules, fares, and operating conditions at the linked official sources before your trip [2]."
+        },
+        {
+          "id": "a070",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What did the city originally grow up around?",
+          "retrieval_confidence": 0.525,
+          "llm_abstained": false,
+          "threshold_abstained": true,
+          "seconds": 5.2,
+          "answer": "*   The city originally grew up around Dubai Creek, which is the historic waterway where trading developed [3].\n*   This waterway connects two distinct neighborhoods: Bur Dubai on the southwestern bank and Deira on the northeastern bank [3].\n*   Traditional wooden *abras* (water taxis) are commonly used to cross the Creek and link these areas [3].\n*   The surrounding districts offer a compact culture-focused experience featuring restored buildings, souks, and waterfront views [3].\n\nPlease verify current operating hours and any seasonal changes for abra crossings at the official Roads and Transport Authority website [1]."
+        },
+        {
+          "id": "a072",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What should I wear to the historic district?",
+          "retrieval_confidence": 0.5744,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 4.4,
+          "answer": "*   Dress comfortably and respectfully when visiting cultural sites in the historic district [1].\n*   Traditional wooden abra crossings connect Bur Dubai and Deira, areas known for restored courtyard buildings and wind-tower architecture [1].\n*   The Al Fahidi Historical Neighbourhood features narrow lanes and galleries that require appropriate attire for visitors [1].\n*   Always check specific dress codes or cultural expectations at the official visitor centers before your trip [1].\n\n**Reminder:** Verify current guidelines and site-specific requirements on the official Dubai Tourism website [1]."
+        },
+        {
+          "id": "a074",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Is there a train that runs along the artificial island?",
+          "retrieval_confidence": 0.5697,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.9,
+          "answer": "*   Yes, the Palm Monorail serves specific points along the Palm Jumeirah island [1].\n*   This monorail system is operationally distinct from Dubai's main public transport network and requires separate ticketing arrangements [1].\n*   While taxis can offer simpler direct access to hotels, visitors should verify current interchange details before traveling [1].\n*   The Metro does not currently serve the Palm Jumeirah directly; a transfer or tour is typically required for island access [4].\n*   Please check the official Roads and Transport Authority journey planner for up-to-date monorail routes and fares [2].\n\n**Reminder:** Verify current operating hours, ticketing policies, and service availability at the official Roads and Transport Authority website before your trip [2]."
+        },
+        {
+          "id": "a076",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Does my nol card work on the Palm's elevated train?",
+          "retrieval_confidence": 0.5486,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.2,
+          "answer": "*   The Nol card is used across multiple public transport modes, but the Palm Monorail is operationally distinct from the main network and has separate ticketing arrangements [1][3].\n*   You should check current interchange and ticketing specifics for the monorail rather than assuming it works automatically with your existing Nol card [3].\n*   For accurate fare information and service times, use the official Roads and Transport Authority journey planner [1].\n*   Taxis can be a simpler alternative for direct hotel access on the Palm if public transport options are unclear to you [3].\n*   Always verify changing details at the linked official sources before traveling. [1]"
+        },
+        {
+          "id": "a078",
+          "type": "direct",
+          "answerable": true,
+          "query": "What does Palm Jumeirah contain?",
+          "retrieval_confidence": 0.7282,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.9,
+          "answer": "*   Palm Jumeirah is a palm-shaped island featuring resorts, beaches, restaurants, and coastal viewpoints [1].\n*   The area includes distinct zones such as the trunk, crescent, and individual fronds that are not compact walking districts [1].\n*   Transportation options include the Palm Monorail for points along the island and taxis for direct hotel access [1].\n*   Visitors should plan specific activities rather than arriving with only a general \"see the Palm\" itinerary [1].\n*   The island is part of a three-day first-time Dubai itinerary designed to cover the coast alongside Downtown and Old Dubai [3].\n\nPlease check current monorail ticketing arrangements and operational hours at the official Dubai Monorail website, as these details change frequently [1]."
+        },
+        {
+          "id": "a080",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What money do they use, and should I carry cash?",
+          "retrieval_confidence": 0.5733,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 4.5,
+          "answer": "*   The local currency is the UAE dirham, and cards are broadly useful for most transactions [1].\n*   Carrying some cash remains convenient for small purchases where card usage may be limited [1].\n*   You should verify specific entry requirements against your passport using official UAE government sources before traveling [1].\n*   Always check current weather policies and cancellation terms directly with operators before departure [3].\n*   Remember that venue-specific clothing rules apply at religious and cultural sites [1].\n\nPlease check changing details at the linked official sources [1]."
+        },
+        {
+          "id": "a082",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Indoor places are freezing with the AC. What should I pack?",
+          "retrieval_confidence": 0.5107,
+          "llm_abstained": false,
+          "threshold_abstained": true,
+          "seconds": 5.7,
+          "answer": "*   Pack a light layer or jacket to stay warm in air-conditioned malls like Dubai Mall and the Mall of the Emirates [3].\n*   Bring sun protection for outdoor activities, as desert conditions can be hot even when indoor venues are cold [1].\n*   Use the official Roads and Transport Authority journey planner to check current service times and routes if you need to travel between locations [4].\n*   Remember that age, height, and supervision rules differ by attraction, so verify venue requirements before buying tickets [2].\n*   Always confirm programme details and weather policies directly with operators before your departure [1].\n\nPlease check changing details at the linked official sources [1]."
+        },
+        {
+          "id": "a084",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "How hot does it get, and how should that change my walking plans?",
+          "retrieval_confidence": 0.6279,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.8,
+          "answer": "- Dubai's heat exposure can significantly exceed map distances, making walking impractical across the city even in suitable weather [1].\n- Itinerary plans must include margin between timed bookings to account for increased travel times during busy periods [1].\n- For Old Dubai, a practical route involves combining the Metro with an abra crossing rather than relying on long walks [1].\n- Group food tours or licensed desert excursions can provide social structure without requiring a travel companion if walking is too taxing [2].\n- Always confirm current weather policies and program details directly with operators before departure, as conditions change frequently [4].\n\nPlease check the latest official transport schedules, opening hours, and weather forecasts at the relevant government and tourism sources before finalizing your plans."
+        },
+        {
+          "id": "a086",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What should I wear when visiting a mosque?",
+          "retrieval_confidence": 0.5657,
+          "llm_abstained": true,
+          "threshold_abstained": false,
+          "seconds": 6.4,
+          "answer": "*   The provided context does not contain specific instructions on what to wear when visiting a mosque; it only advises dressing comfortably and respectfully for cultural sites in Old Dubai [2].\n*   For accurate requirements regarding modest dress codes for mosques, please consult the official Dubai Tourism website or contact the specific mosque directly.\n*   General advice for respectful attire in cultural spaces includes covering shoulders and knees, though specific rules may vary by location.\n*   Always verify current operating details and any special entry policies through the relevant official source before your visit [2].\n*   Remember to check changing details at the linked official sources for the most up-to-date information on all attractions and sites [1][2][3]."
+        },
+        {
+          "id": "a088",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Should I haggle in the markets?",
+          "retrieval_confidence": 0.5295,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.1,
+          "answer": "*   Bargaining is an expected part of the experience in traditional souks like those in Deira and Bur Dubai, but it should be treated as a flexible negotiation rather than a fixed formula [1].\n*   You must understand the item's quality and final price before purchasing to avoid misunderstandings [1].\n*   These markets are active environments where browsing and comparison are integral to the visit, so allow time for this process [3].\n*   For specific advice on bargaining etiquette or current market hours, consult the linked official tourism source as details may change [3].\n\nPlease verify changing details at the linked official sources [3]."
+        },
+        {
+          "id": "a090",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Should I keep receipts for expensive purchases?",
+          "retrieval_confidence": 0.5678,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.2,
+          "answer": "*   Yes, you must keep receipts for significant purchases to verify item quality, final price, and eligibility for visitor refunds [1].\n*   Retaining documentation is also essential for complying with customs requirements when entering your destination country [1].\n*   Shopping festivals, tax procedures, and store hours change frequently, so always check current campaigns and refund rules with official sources before spending [1].\n*   Do not treat bargaining as a fixed formula; understand the specific item and its quality before making any final decision [1].\n\nPlease verify changing details such as campaign terms and customs regulations at the linked official sources [1]."
+        },
+        {
+          "id": "a092",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Where can I buy jewellery and spices?",
+          "retrieval_confidence": 0.6022,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.9,
+          "answer": "*   You can purchase gold and spice items in the traditional market districts located around Bur Dubai and Deira, which are distinct from large air-conditioned malls [2].\n*   These souks are active working markets where you should allow time to browse, compare quality, and understand pricing before buying [2].\n*   Bargaining is a standard part of the experience in these traditional markets rather than following a fixed formula [2].\n*   For a practical route, consider visiting Al Fahidi in the morning followed by lunch in Bur Dubai and an abra crossing to reach Deira's souks later in the day [1].\n*   Always confirm current operating details for these markets through the linked official tourism source before setting out [1].\n\nPlease check changing details at the linked official sources [1]."
+        },
+        {
+          "id": "a094",
+          "type": "indirect",
+          "answerable": true,
+          "query": "Are there women-only carriages on public transport?",
+          "retrieval_confidence": 0.5775,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.3,
+          "answer": "*   The provided context does not confirm the existence of women-only carriages on Dubai's public transport, though it notes that women can travel independently throughout the city [1].\n*   For current routes, fares, and specific service times regarding any designated areas, visitors should use the official Roads and Transport Authority journey planner [2].\n*   Travelers are advised to follow all current signs and official guidance as public transport arrangements may include designated cabins or areas subject to change [1].\n*   Always verify operational details directly with the relevant official sources before traveling.\n\n**Reminder:** Check for any updates on transport policies and designated areas at the official Roads and Transport Authority website [2]."
+        },
+        {
+          "id": "a096",
+          "type": "indirect",
+          "answerable": true,
+          "query": "I'm heading into the desert on my own. What safety step should I take with my plans?",
+          "retrieval_confidence": 0.6791,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 7.0,
+          "answer": "*   If you have problems or motion sensitivity, ask your operator whether dune driving is appropriate and if a gentler alternative exists [1].\n*   Use a licensed, well-reviewed operator and verify what is included, the pickup area, cancellation terms, and current weather policy before departure [1].\n*   Group food tours, cultural programmes, and licensed desert excursions can provide social structure without requiring a travel companion [2].\n*   Communicate your specific requirements in advance for accessible travel, as vehicles, boarding points, and terrain vary significantly in the desert [3].\n*   Emergency procedures and safety advice can change, so check government and official tourism information rather than relying on generalized online claims [2].\n\nPlease verify changing details at the linked official sources before departure [1]."
+        },
+        {
+          "id": "a098",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Can I explore without a companion? Is getting around easy enough?",
+          "retrieval_confidence": 0.6036,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 5.9,
+          "answer": "*   Solo travel is feasible in Dubai through group food tours, cultural programs, and licensed desert excursions that provide social structure without requiring a personal companion [2].\n*   Getting around is manageable by grouping daily activities geographically to reduce transit time between widely separated areas [1].\n*   Public transport options like the Metro and trams connect key districts, though walking routes can be longer than map distances due to heat exposure and infrastructure [1].\n*   For specific accessibility needs or designated safe areas, travelers should verify current venue policies directly with operators rather than relying on generalized claims [2][3].\n*   Always check changing details regarding laws, safety procedures, and transport schedules at the official Dubai government and tourism sources [1]."
+        },
+        {
+          "id": "a100",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Where do I find official fares and timetables?",
+          "retrieval_confidence": 0.6086,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 4.2,
+          "answer": "*   Use the official Roads and Transport Authority journey planner for current routes, fares, and service times [1].\n*   Verify current opening times, ticket conditions, and closures through official government sources before travel [3].\n*   Check transport, opening hours, tickets, and weather shortly before each day of your itinerary [4].\n*   Remember that requirements can change, so always confirm details at the linked official sources [3]."
+        },
+        {
+          "id": "a102",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "Which option is best for a group of four or for places far from a station?",
+          "retrieval_confidence": 0.5777,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 7.0,
+          "answer": "*   Taxis are the recommended option for groups of four or locations distant from tram/metro stations [1].\n*   Tram service covers specific areas like Dubai Marina and Jumeirah Beach Residence but may not reach all desired destinations [3].\n*   Travel times by road can increase during busy periods, so itinerary plans should include margin between timed bookings [1].\n*   For awkward connections or when heat makes walking impractical, taxis are a practical solution [4].\n*   Always check current transport fares and service times via the official Roads and Transport Authority journey planner before traveling [1].\n\nPlease verify real-time availability, traffic conditions, and fare updates on the official Roads and Transport Authority website."
+        },
+        {
+          "id": "a104",
+          "type": "paraphrase",
+          "answerable": true,
+          "query": "What's the simplest way to travel along the city's main spine?",
+          "retrieval_confidence": 0.6641,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 8.5,
+          "answer": "*   The Metro is often the simplest choice for traveling along Dubai's main corridor [1].\n*   Visitors should use the official Roads and Transport Authority journey planner for current routes, fares, and service times [1].\n*   A rechargeable nol card is used across multiple public transport modes including the Metro [1].\n*   For direct hotel access to specific locations like Palm Jumeirah, taxis can be simpler than navigating distinct monorail interchanges [2].\n*   Always check changing details at the linked official sources for up-to-date schedules and policies [1]."
+        },
+        {
+          "id": "a106",
+          "type": "multi_source",
+          "answerable": true,
+          "query": "Travelling alone, I want a night out. Is alcohol available, and how do I get home safely?",
+          "retrieval_confidence": 0.6838,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 9.6,
+          "answer": "*   Alcohol is available exclusively within licensed venues such as bars and clubs located in areas like Downtown, Dubai Marina, JBR, and many hotels [3].\n*   You must carry valid identification to prove your age and comply with UAE laws regarding venue access [3].\n*   To get home safely after drinking, you should arrange a licensed taxi or other appropriate transport rather than driving yourself [3].\n*   Dress codes and specific admission policies for venues vary, so direct confirmation is required before visiting [3].\n*   Always share your evening plans with a trusted contact to ensure your safety while exploring alone [1].\n\nPlease check the latest venue operating hours, licensing status, and transport availability at the official Roads and Transport Authority journey planner or Dubai Tourism website."
+        },
+        {
+          "id": "a108",
+          "type": "multi_source",
+          "answerable": true,
+          "query": "How do I ride the Palm monorail, and what is there to do in the Marina afterwards?",
+          "retrieval_confidence": 0.6991,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 11.1,
+          "answer": "- The Palm Jumeirah monorail operates as a distinct system with separate interchange and ticketing arrangements from the main public transport network [1].\n- Beach and resort access on the Palm may be restricted to guests or ticket holders, so verify specific entry policies with official providers [1].\n- After visiting the Marina, consider combining it with JBR for a coastal day that includes the promenade, beach, and potential boat tours [2].\n- For families, use an abra crossing to break up walking distances, but always check age, height, and supervision rules before purchasing tickets [3].\n- Evening activities in Dubai Marina include waterfront walks, late dining, and licensed nightlife venues where alcohol is available only under UAE laws [4].\n\nPlease check the official monorail operator and tourism pages for current schedules, ticketing, and accessibility details as these can change frequently [1][2][3][4]."
+        },
+        {
+          "id": "a110",
+          "type": "multi_source",
+          "answerable": true,
+          "query": "Which plug type does Dubai use, and what card do I need for the Metro?",
+          "retrieval_confidence": 0.7628,
+          "llm_abstained": false,
+          "threshold_abstained": false,
+          "seconds": 6.2,
+          "answer": "*   Dubai uses Type G electrical plugs [1].\n*   A rechargeable Nol card is required to use the Metro and other public transport modes [2].\n*   For the most current fare information and route planning, consult the official Roads and Transport Authority journey planner [2].\n*   Always verify specific entry requirements against your passport using official UAE government sources, as these can change [1].\n*   Remember to check for any updates regarding service times or policy changes at the linked official sources before you travel [1]."
+        }
+      ]
+    }
+  }
+}

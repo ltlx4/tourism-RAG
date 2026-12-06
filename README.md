@@ -18,26 +18,118 @@ providers are swappable, and the complete default path runs locally.
 - Ollama, OpenAI, and OpenAI-compatible endpoints share the same provider interfaces.
 - Index metadata prevents querying vectors with the wrong embedding model.
 - Request IDs and retrieval/generation timings expose runtime behavior.
-- A versioned 16-question benchmark reports Recall@K, MRR and retrieval latency.
+- A versioned 110-question benchmark compares lexical, semantic, hybrid and reranked
+  retrieval (Recall@1/3/5, MRR, nDCG@5, latency) and measures abstention on 18
+  unanswerable questions.
 - The index is local SQLite, so no vector database account is required.
 
 ## Measured retrieval quality
 
-Default local configuration on the included 35-chunk, 16-topic corpus:
+Benchmark v2, measured on 2026-12-06 with `nomic-embed-text` embeddings and `qwen3.5:4b`
+through local Ollama, on the included 35-chunk, 16-topic corpus. Raw results, including
+every question's rank under every mode and every generated answer, are in
+[`data/evaluation/baseline_v2.json`](data/evaluation/baseline_v2.json).
 
-| Metric | Result |
-| --- | ---: |
-| Recall@1 | 1.000 |
-| Recall@3 | 1.000 |
-| MRR | 1.000 |
-| Mean retrieval latency | 40.2 ms |
+| Retrieval mode | Recall@1 | Recall@3 | Recall@5 | MRR | nDCG@5 | Mean latency | p95 latency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lexical only (SQLite FTS5, BM25) | 0.627 | 0.845 | 0.909 | 0.750 | 0.761 | 1.4 ms | 1.7 ms |
+| Semantic only (`nomic-embed-text`) | 0.845 | **0.991** | **0.991** | 0.913 | 0.913 | 27.9 ms | 40.2 ms |
+| Plain RRF (ablation: fusion without source bonuses) | 0.791 | 0.936 | 0.982 | 0.874 | 0.884 | 25.5 ms | 31.9 ms |
+| **Hybrid, source-aware fusion (default)** | 0.709 | 0.927 | 0.964 | 0.822 | 0.836 | 27.7 ms | 35.4 ms |
+| Hybrid + `qwen3.5:4b` rerank (opt-in) | **0.927** | 0.982 | **0.991** | **0.956** | **0.946** | 7,543 ms | 9,197 ms |
 
-These are small-corpus regression metrics, not a claim of general search quality. Run the
-benchmark after every corpus, chunking or embedding change:
+All 110 answerable questions are scored in every row, rerank included. Recall@k counts a
+question as answered when any file that contains the answer is among the top k distinct
+source files. All five modes retrieve both required files for all six cross-document
+questions within the top 5, except lexical-only (4 of 6).
+
+**What this shows.** The default hybrid mode is *worse* than semantic search alone
+(Recall@1 0.709 vs 0.845). Most of the loss comes from the source-aware score bonuses. The
+lexical bonus (`0.01 × BM25 / best BM25`) is almost five times the entire reciprocal-rank gap
+between rank 1 and rank 10. Because it is normalised to the best lexical hit, it rewards
+chunks that only matched filler words such as "Dubai", "get" or "where". For example, "Can I
+get a beer in Dubai, and where?" ranks the nightlife guide first semantically and tenth in
+hybrid. Without the bonuses, plain RRF recovers about 60% of the gap (0.791). It still trails
+semantic search because the FTS5 query ORs every word, which is noisy on paraphrased
+questions. The bonuses arrived in the same commit as the v1 set, whose questions reuse corpus
+wording. There lexical-only and hybrid both score 1.000, and semantic-only
+scores 0.938. LLM reranking gives the best ranking (Recall@1 0.927) but adds about 7.5 s per
+query on this machine (Intel Xeon W-2150B Mac, Ollama on its AMD GPU, shared with another
+loaded model). The fusion has deliberately not been retuned on this test set. Doing so would
+overfit the benchmark that judges it. A fair fix needs a separate development set.
+
+Recall@1 by question type:
+
+| Question type (count) | Lexical | Semantic | Plain RRF | Hybrid (default) | Hybrid + rerank |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paraphrase, avoids corpus wording (75) | 0.587 | 0.840 | 0.747 | 0.653 | 0.933 |
+| Direct lookup (12) | 0.917 | 0.917 | 0.917 | 1.000 | 1.000 |
+| Answer in a less obvious file (11) | 0.364 | 0.727 | 0.727 | 0.455 | 0.727 |
+| Multi-detail, one file (6) | 1.000 | 0.833 | 1.000 | 1.000 | 1.000 |
+| Cross-document, two files needed (6) | 0.667 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+### Test set
+
+`data/evaluation/retrieval_v2.jsonl` holds 110 answerable questions written from the
+corpus. There are 75 paraphrases that avoid the corpus vocabulary ("Do the train stations
+have elevators?" for a passage about Metro lifts), 12 direct lookups, and 11 questions whose
+answer sits in a less obvious file (nol cards on the Palm Monorail are covered in the Palm
+guide, not the transport guide). There are also 6 multi-detail questions and 6 cross-document
+questions that need two files. Each question lists every file that contains its answer;
+24 questions have more than one acceptable file. `data/evaluation/unanswerable_v2.jsonl`
+holds 18 questions the corpus cannot answer. Six are near misses on covered topics (ticket
+prices, the height of Burj Khalifa), eight are Dubai topics outside the corpus (golf,
+indoor skiing, hospitals), and four are not about Dubai. Both sets were written and frozen
+before any v2 results were run. The original 16-question set
+(`data/evaluation/retrieval.jsonl`) is kept as a v1 smoke test. Every mode scores between
+0.938 and 1.000 Recall@1 on it, so it cannot tell the modes apart.
+
+### Abstention on unanswerable questions
+
+- **Grounded answer path (`qwen3.5:4b`).** The model said the context did not cover the
+  question for 18 of 18 unanswerable questions. It also declined or hedged on 3 of 55
+  answerable questions (5.5%). On reading those three: one was a real answer that the keyword
+  classifier mislabelled, and two were hedged because retrieval had missed the best file.
+  At least one correct refusal still invented a supporting claim: it said the corpus mentions the
+  Museum of the Future, and it does not. Abstention is detected with a keyword heuristic.
+  All 73 raw answers are stored in the baseline for audit.
+- **Retrieval-score threshold.** The best semantic similarity separates answerable from
+  unanswerable questions poorly: median 0.629 versus 0.612. A threshold of 0.525 was
+  calibrated on half of the answerable questions only (5th percentile) and never on the
+  unanswerable set. It refuses just 2 of 18 unanswerable questions (11%) and 5.5% of the
+  held-out answerable ones. Combined with the LLM, it catches no extra unanswerable questions
+  and doubles false refusals to 10.9%. The threshold is therefore available as
+  `RAG_ABSTAIN_THRESHOLD` but **off by default**. Abstention in this system comes from the
+  grounded prompt, not from retrieval scores.
+
+### Limitations
+
+- The corpus is small and covers one domain: 16 short summaries and 35 chunks. A
+  random ranking would put a given file in the top 5 about a third of the time, so Recall@1
+  and MRR are the informative columns.
+- The questions and relevance labels were written for this project from the corpus, with
+  AI assistance. They were not collected from real users or checked by an independent second
+  annotator. With 110 questions, one question moves
+  Recall@1 by about 0.009.
+- The answers and rerank scores come from a local 4B model at temperature 0 to 0.2 and
+  were measured in one run. Latencies come from one shared desktop GPU and are useful for
+  comparing modes, not as production numbers.
+- The 18-question unanswerable set and a keyword classifier support only a coarse
+  abstention estimate.
+
+Reproduce (requires Ollama with both models; about 22 minutes on the machine above, mostly
+rerank and answer generation):
 
 ```bash
-dubai-rag-eval
+dubai-rag ingest
+dubai-rag-eval --suite --rerank --abstention --answer-sample 55 \
+  --output data/evaluation/baseline_v2.json
+dubai-rag-eval --mode semantic                          # one mode on the v1 smoke set
+dubai-rag-eval --mode hybrid --dataset data/evaluation/retrieval_v2.jsonl
 ```
+
+`RAG_RETRIEVAL_MODE` (`hybrid`, `semantic`, `lexical` or `rrf`) selects the mode for the API
+and CLI. The default remains `hybrid`.
 
 ## Architecture
 
@@ -131,8 +223,9 @@ ruff check .
 pytest
 ```
 
-The 13-test suite covers chunking, retrieval, source metadata, citation validation,
-evaluation math and prompt boundaries. CI uses the deterministic hash fallback and does
+The 38-test suite covers chunking, retrieval and retrieval modes, source metadata, citation
+validation, evaluation metrics, dataset integrity, threshold abstention and prompt
+boundaries. CI uses the deterministic hash fallback and does
 not require Ollama.
 
 ## Source provenance
